@@ -3,420 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <title>Burn-out.exe : quand ton cerveau fait un kernel panic 🧠💥</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+  <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css" />
+  <link rel="stylesheet" href="node_modules/highlight.js/styles/github.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="reveal">
     <div class="slides">
 
-      <section class="hero dark-slide no-blur">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="hero-wrap">
-          <p class="eyebrow">Agile Tour Rennes · mercredi 3 juin 2026</p>
-          <h1>Burn-out.exe</h1>
-          <h2>quand ton cerveau fait un kernel panic 🧠💥</h2>
-          <p class="hero-lead">Stress, productivité, hyperconnexion et illusion de contrôle</p>
-          <div class="speaker-meta">
-            <p>Pierre FERVEL</p>
-            <p>Développeur full-stack · speaker · survivant enthousiaste du “toujours plus”</p>
+      <section class="no-blur">
+        <div class="ch" style="height:100%; align-items:end; gap:3rem;">
+          <div class="item cv" style="justify-content:space-between; min-height:100%;">
+            <div>
+              <span class="badge">Agile Tour Rennes · 3 juin 2026</span>
+              <h1 style="margin-top:0.5em; max-width:8.5em;">Burn-out.exe</h1>
+              <h2 style="max-width:11em; color:rgba(238,244,255,0.9);">quand ton cerveau fait un kernel panic 🧠💥</h2>
+            </div>
+            <div>
+              <p class="p-titre">Pierre FERVEL</p>
+              <p class="p-titre">Développeur · speaker · survivant fonctionnel des sprints absurdes</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="quote-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12); color:#eef4ff; margin-top:8rem;">
+              <p style="font-size:1.05em; color:#eef4ff;">On croit gérer. On optimise. On tient. Puis un jour, le système ne répond plus.</p>
+            </div>
           </div>
         </div>
         <aside class="notes">
-          Ouvrir calmement. Dire que le titre est drôle, mais que le sujet est sérieux.
-          Expliquer que ce talk parle moins d'un crash soudain que d'une dérive qu'on normalise.
-          Installer le ton : lucide, bienveillant, concret.
+          Ouvrir calmement. Poser le titre comme une blague technique qui cache un vrai sujet humain. L'idée : on ne parle pas d'un plantage spectaculaire, mais d'une saturation lente, banalisée, presque admirée.
         </aside>
       </section>
 
       <section>
-        <section class="inner-section intro-card">
-          <div class="card large-card center-card">
-            <p class="kicker">Entrée en matière</p>
-            <h3>J’ai fait deux burn-outs</h3>
-            <p class="big-quote">Un il y a presque 10 ans.<br>Un autre il y a 2 ans.</p>
-            <p class="muted">Et le plus inquiétant, ce n’est pas le premier.</p>
-          </div>
-          <aside class="notes">
-            Dire que le plus troublant, c'est le deuxième, parce qu'entre les deux tu savais déjà.
-            Insister sur l'idée que connaître le sujet ne vaccine pas automatiquement.
-            Garder ça sobre, pas confessionnel, juste honnête.
-          </aside>
-        </section>
-
-        <section class="inner-section split-layout">
-          <div class="card">
-            <p class="kicker">Idée clé</p>
-            <h3>Savoir n’empêche pas de glisser</h3>
-            <ul class="soft-list">
-              <li class="fragment">On rationalise</li>
-              <li class="fragment">On minimise</li>
-              <li class="fragment">On s’adapte trop bien</li>
+        <section class="inner-section">
+          <span class="badge">Ouverture</span>
+          <h3>Le pitch du talk en une phrase</h3>
+          <blockquote>
+            Le burn-out n'est pas un bug individuel. C'est souvent la conséquence logique d'un mode de travail qu'on a appris à considérer comme normal.
+          </blockquote>
+          <div class="card" style="margin-top:1.25rem;">
+            <ul class="emoji-list">
+              <li data-icon="🧩">On va regarder les <strong>signaux faibles</strong> avant le crash.</li>
+              <li data-icon="🧠">On va comprendre pourquoi notre cerveau <strong>collabore parfois avec le problème</strong>.</li>
+              <li data-icon="🌿">On va finir avec des <strong>leviers très concrets</strong>, utilisables dès le lendemain.</li>
             </ul>
           </div>
-          <div class="side-quote">
-            <p>“Ça va, je gère.”</p>
-            <p>“Juste cette semaine.”</p>
-            <p>“Je soufflerai après.”</p>
+          <aside class="notes">
+            Slide contrat. Dire explicitement : pas de morale, pas de psychologisation cheap, pas de recette miracle. Une grille de lecture utile et praticable.
+          </aside>
+        </section>
+
+        <section class="inner-section">
+          <span class="badge">Ouverture</span>
+          <h3>La scène qu'on connaît tous</h3>
+          <div class="ch" style="gap:1.25rem; margin-top:1rem;">
+            <div class="item stat-card"><span class="value">09:12</span><p>Tu réponds à un "petit message rapide" en ouvrant l'ordi.</p></div>
+            <div class="item stat-card"><span class="value">14 tabs</span><p>Tu jongles entre Slack, mail, ticketing, CI, notes et calendrier.</p></div>
+            <div class="item stat-card"><span class="value">23:48</span><p>Tu termines enfin "juste le dernier truc" avant de dormir.</p></div>
+          </div>
+          <p class="muted" style="margin-top:1rem;">Et le plus pervers, c'est qu'on appelle souvent ça : être impliqué.</p>
+          <aside class="notes">
+            Jouer la reconnaissance. Faire rire légèrement. La salle doit se dire : oui, ok, je me vois dans le tableau.
+          </aside>
+        </section>
+
+        <section class="inner-section section-divider">
+          <div class="cv" style="justify-content:center; min-height:100%;">
+            <span class="badge">Partie 1</span>
+            <h2 style="max-width:8em;">Le brouillard du quotidien</h2>
+            <p style="max-width:18em; font-size:1em;">Pourquoi on ne voit pas venir ce qui nous épuise.</p>
           </div>
           <aside class="notes">
-            Développer l'idée que le burn-out passe aussi par le déni élégant.
-            Utiliser des phrases du quotidien pour que la salle se reconnaisse.
+            Transition nette. On quitte l'anecdote pour installer le mécanisme de dérive progressive.
           </aside>
         </section>
 
-        <section class="inner-section agenda-slide">
-          <p class="kicker">Le contrat</p>
-          <h3>Aujourd’hui, on va :</h3>
-          <div class="grid three agenda-grid">
-            <div class="card fragment"><span class="num">01</span><h4>Repérer</h4><p>Les signaux faibles qu’on banalise.</p></div>
-            <div class="card fragment"><span class="num">02</span><h4>Comprendre</h4><p>Pourquoi notre cerveau et notre culture nous piègent.</p></div>
-            <div class="card fragment"><span class="num">03</span><h4>Corriger</h4><p>Avec des leviers réalistes dès demain.</p></div>
-          </div>
-          <aside class="notes">
-            Annoncer clairement la promesse du talk.
-            Donner l'idée que ce sera concret, pas juste philosophique.
-          </aside>
-        </section>
-      </section>
-
-      <section>
-        <section class="section-break dark-slide">
-          <p class="eyebrow">Partie 1</p>
-          <h2>Le brouillard du quotidien</h2>
-          <p>Pourquoi on ne voit pas venir ce qui nous use déjà</p>
-          <aside class="notes">
-            Marquer une respiration. Baisser un peu le rythme.
-          </aside>
-        </section>
-
-        <section class="inner-section statement-slide">
-          <div class="card center-card statement-card">
-            <h3>On ne tombe pas.</h3>
-            <p class="mega-line">On dérive.</p>
-          </div>
-          <aside class="notes">
-            Expliquer que le burn-out est progressif.
-            Introduire la métaphore de la dérive, du brouillard, de la dette invisible.
-          </aside>
-        </section>
-
-        <section class="inner-section split-layout">
+        <section class="inner-section">
+          <h3>Le burn-out n'arrive presque jamais d'un coup</h3>
           <div class="card">
-            <p class="kicker">Pourquoi on ne voit rien</p>
-            <h3>Parce que ça ressemble à de l’implication</h3>
-            <ul class="soft-list">
-              <li class="fragment">du sérieux</li>
-              <li class="fragment">du professionnalisme</li>
-              <li class="fragment">de la conscience pro</li>
-            </ul>
+            <p>On imagine souvent un effondrement spectaculaire. En réalité, c'est plutôt une accumulation : sommeil un peu plus court, irritabilité un peu plus haute, récupération un peu plus faible, sens un peu plus flou.</p>
           </div>
-          <div class="card tinted-card">
-            <p>Les premiers signaux sont souvent récompensés socialement.</p>
+          <div class="ch" style="margin-top:1rem; gap:1rem;">
+            <div class="item quote-card"><strong>Semaine 1</strong><p>"Je suis juste fatigué."</p></div>
+            <div class="item quote-card"><strong>Semaine 6</strong><p>"Je vais tenir jusqu'à la prochaine deadline."</p></div>
+            <div class="item quote-card"><strong>Semaine 20</strong><p>"Je ne me reconnais plus trop, mais ça ira après."</p></div>
           </div>
           <aside class="notes">
-            Expliquer qu'au début, ces comportements sont valorisés.
-            Personne ne te dit de ralentir quand tu sembles fiable, engagé, disponible.
+            La clé ici : montrer que le burn-out se camoufle très bien dans des comportements socialement valorisés.
           </aside>
         </section>
 
-        <section class="inner-section grid-slide">
-          <p class="kicker">Le cadre utile</p>
-          <h3>Les 3 dimensions du burn-out</h3>
-          <div class="grid three">
-            <div class="card fragment"><h4>Épuisement</h4><p>Physique, mental, émotionnel.</p></div>
-            <div class="card fragment"><h4>Cynisme</h4><p>Distance mentale, irritation, détachement.</p></div>
-            <div class="card fragment"><h4>Efficacité en baisse</h4><p>Tu forces plus, tu avances moins.</p></div>
-          </div>
-          <p class="source-line">Cadre aligné avec la définition OMS du burn-out comme phénomène lié au travail.</p>
-          <aside class="notes">
-            Donner le cadre OMS sans alourdir.
-            Traduire immédiatement avec des exemples du quotidien.
-          </aside>
-        </section>
-
-        <section class="inner-section quote-wall">
-          <p class="kicker">Dans la vraie vie</p>
-          <div class="grid one quote-grid">
-            <div class="quote-card fragment">“Je suis juste fatigué.”</div>
-            <div class="quote-card fragment">“Je n’ai plus envie de parler à personne.”</div>
-            <div class="quote-card fragment">“Je bosse plus, j’avance moins.”</div>
+        <section class="inner-section">
+          <h3>Pourquoi on ne le voit pas venir</h3>
+          <div class="cv" style="gap:1rem; margin-top:1rem;">
+            <div class="card"><strong>Habituation</strong><p>Quand la surcharge devient le décor quotidien, elle cesse d'être perçue comme un signal d'alerte.</p></div>
+            <div class="card"><strong>Valorisation</strong><p>Dans beaucoup d'environnements, être débordé ressemble à une preuve d'importance.</p></div>
+            <div class="card"><strong>Morcellement</strong><p>On n'a pas un gros choc. On a cent micro-renoncements : sommeil, pauses, corps, limites, concentration.</p></div>
           </div>
           <aside class="notes">
-            Faire sentir que le burn-out ressemble à des phrases banales, pas à des slogans médicaux.
-          </aside>
-        </section>
-      </section>
-
-      <section>
-        <section class="section-break dark-slide danger-slide">
-          <p class="eyebrow">Partie 2</p>
-          <h2>Les 10 pièges du travail moderne</h2>
-          <p>Le mode de vie qu’on applaudit avant qu’il casse</p>
-          <aside class="notes">
-            Dire qu'on n'est pas dans une liste morale, mais dans des mécanismes très normaux.
+            Mettre l'accent sur le fait que le problème est silencieux, progressif, et validé par la culture ambiante.
           </aside>
         </section>
 
-        <section class="inner-section pitfalls-grid-slide">
-          <p class="kicker">Pièges 1 à 5</p>
-          <div class="grid two">
-            <div class="card fragment"><span class="num">1</span><h4>Toujours dispo</h4></div>
-            <div class="card fragment"><span class="num">2</span><h4>Répondre vite = bien travailler</h4></div>
-            <div class="card fragment"><span class="num">3</span><h4>Travailler plus = produire plus</h4></div>
-            <div class="card fragment"><span class="num">4</span><h4>Dire oui à tout</h4></div>
-            <div class="card fragment"><span class="num">5</span><h4>Confondre implication et sacrifice</h4></div>
-          </div>
-          <aside class="notes">
-            Commenter chaque piège brièvement avec un exemple concret.
-            Garder du rythme, presque en rafale.
-          </aside>
-        </section>
-
-        <section class="inner-section pitfalls-grid-slide">
-          <p class="kicker">Pièges 6 à 10</p>
-          <div class="grid two">
-            <div class="card fragment"><span class="num">6</span><h4>Ignorer les bugs physiques</h4></div>
-            <div class="card fragment"><span class="num">7</span><h4>Attendre les vacances pour récupérer</h4></div>
-            <div class="card fragment"><span class="num">8</span><h4>Ma valeur = ma productivité</h4></div>
-            <div class="card fragment"><span class="num">9</span><h4>“Après cette deadline, ça ira”</h4></div>
-            <div class="card fragment"><span class="num">10</span><h4>Normaliser l’anormal</h4></div>
-          </div>
-          <aside class="notes">
-            Même logique que la slide précédente.
-            Bien marquer le dernier piège comme celui qui contient tous les autres.
-          </aside>
-        </section>
-
-        <section class="inner-section code-metaphor-slide">
-          <div class="card large-card code-card">
-            <p class="kicker">Version développeur</p>
-<pre><code class="language-js">while (fatigue &lt;= critique) {
-  direOui();
-  ignorerSignauxFaibles();
-  repousserRepos();
-  seDire("ça va passer");
-}</code></pre>
-          </div>
-          <aside class="notes">
-            Faire la blague dev, mais relier immédiatement au réel.
-            Dire que le plus dur, c'est que ce pseudo-code a l'air parfaitement raisonnable quand on est dedans.
-          </aside>
-        </section>
-
-        <section class="inner-section poll-slide">
-          <div class="card center-card large-card">
-            <p class="kicker">Question miroir</p>
-            <h3>Tu t’es reconnu combien de fois ?</h3>
-            <div class="poll-options">
-              <span class="fragment">0–2</span>
-              <span class="fragment">3–5</span>
-              <span class="fragment">6+</span>
+        <section class="inner-section">
+          <h3>Les trois signaux classiques</h3>
+          <div class="ch" style="gap:1rem;">
+            <div class="item stat-card">
+              <span class="value">1</span>
+              <p><strong>Épuisement</strong><br />Tu récupères moins bien, même quand tu t'arrêtes.</p>
+            </div>
+            <div class="item stat-card">
+              <span class="value">2</span>
+              <p><strong>Détachement</strong><br />Tu deviens plus cynique, plus sec, plus distant.</p>
+            </div>
+            <div class="item stat-card">
+              <span class="value">3</span>
+              <p><strong>Inefficacité</strong><br />Tu travailles plus, mais avec une sensation croissante de brouillard.</p>
             </div>
           </div>
           <aside class="notes">
-            Faire un moment d'interaction légère.
-            Pas besoin de lever la main si tu préfères, mais laisser le temps à la salle de se situer.
+            Tu peux préciser à l'oral que ce ne sont pas des cases parfaites, mais des repères simples pour se situer.
           </aside>
         </section>
       </section>
 
       <section>
-        <section class="section-break dark-slide">
-          <p class="eyebrow">Partie 3</p>
-          <h2>L’illusion du contrôle</h2>
-          <p>Pourquoi notre cerveau aime parfois ce qui l’épuise</p>
+        <section class="inner-section section-divider">
+          <div class="cv" style="justify-content:center; min-height:100%;">
+            <span class="badge">Partie 2</span>
+            <h2 style="max-width:8em;">Les 10 pièges du travail moderne</h2>
+            <p style="max-width:18em; font-size:1em;">Ce qu'on applaudit parfois, avant d'en payer le prix.</p>
+          </div>
           <aside class="notes">
-            Transition plus analytique.
+            Ici, l'énergie du talk monte un peu. On entre dans la partie la plus reconnaissable, presque miroir.
           </aside>
         </section>
 
-        <section class="inner-section split-layout">
+        <section class="inner-section">
+          <h3>Pièges 1 à 3</h3>
+          <div class="cv" style="gap:1rem;">
+            <div class="card"><strong>1. Toujours dispo</strong><p>Tu ne travailles plus : tu restes joignable en permanence.</p></div>
+            <div class="card"><strong>2. Répondre vite = bien travailler</strong><p>Tu confonds vitesse de réaction et qualité de production.</p></div>
+            <div class="card"><strong>3. Ne jamais être hors ligne</strong><p>Le cerveau garde une boucle ouverte, même quand tu es censé être ailleurs.</p></div>
+          </div>
+          <aside class="notes">
+            Glisser une petite vanne sur les messages "pas urgent" envoyés à 22h43.
+          </aside>
+        </section>
+
+        <section class="inner-section">
+          <h3>Pièges 4 à 6</h3>
+          <div class="cv" style="gap:1rem;">
+            <div class="card"><strong>4. Travailler plus = produire plus</strong><p>À partir d'un certain point, on ajoute surtout de la fatigue, de l'erreur et de la dette.</p></div>
+            <div class="card"><strong>5. Dire oui à tout</strong><p>Chaque oui non arbitrée devient souvent un non invisible à ton énergie.</p></div>
+            <div class="card"><strong>6. Confondre implication et sacrifice</strong><p>S'engager n'oblige pas à se consumer.</p></div>
+          </div>
+          <aside class="notes">
+            Ici, insister sur la confusion très fréquente entre conscience pro et disponibilité totale.
+          </aside>
+        </section>
+
+        <section class="inner-section">
+          <h3>Pièges 7 à 10</h3>
+          <div class="cv" style="gap:1rem;">
+            <div class="card"><strong>7. Ignorer les bugs physiques</strong><p>Le corps remonte des alertes bien avant le crash : sommeil, tensions, digestion, irritabilité.</p></div>
+            <div class="card"><strong>8. Traiter le repos comme une récompense</strong><p>Comme si respirer devait se mériter.</p></div>
+            <div class="card"><strong>9. Mesurer sa valeur à sa productivité</strong><p>Quand tu ralentis, tu te sens moins valable.</p></div>
+            <div class="card"><strong>10. Tout remettre à après</strong><p>"Je gère après la release" est souvent une boucle sans fin.</p></div>
+          </div>
+          <aside class="notes">
+            Bonne slide pour faire un mini sondage à main levée ou au moins demander intérieurement à la salle combien de pièges leur parlent.
+          </aside>
+        </section>
+
+        <section class="inner-section">
+          <h3>Le faux héroïsme du quotidien</h3>
+          <blockquote>
+            On glorifie parfois la résistance à l'absurde, alors qu'on devrait plutôt valoriser la capacité à poser des limites intelligentes.
+          </blockquote>
+          <div class="ch" style="margin-top:1rem; gap:1rem;">
+            <div class="item quote-card"><p>"Je dors après le sprint."</p></div>
+            <div class="item quote-card"><p>"Je mange après ce call."</p></div>
+            <div class="item quote-card"><p>"Je me repose après la prochaine phase."</p></div>
+          </div>
+          <aside class="notes">
+            Très bonne slide pour le ton auto-dérisoire. Les phrases doivent faire sourire, puis piquer légèrement.
+          </aside>
+        </section>
+      </section>
+
+      <section>
+        <section class="inner-section section-divider">
+          <div class="cv" style="justify-content:center; min-height:100%;">
+            <span class="badge">Partie 3</span>
+            <h2 style="max-width:8em;">L'illusion du contrôle</h2>
+            <p style="max-width:18em; font-size:1em;">Pourquoi notre cerveau adore parfois les stratégies qui nous abîment.</p>
+          </div>
+          <aside class="notes">
+            Partie plus conceptuelle. Il faut rester simple, incarné, jamais trop théorique.
+          </aside>
+        </section>
+
+        <section class="inner-section">
+          <h3>Le stress donne une impression de maîtrise</h3>
           <div class="card">
-            <p class="kicker">Le piège</p>
-            <h3>Le stress peut donner une impression de maîtrise</h3>
-            <p>Intensité, urgence, utilité, adrénaline : tout ça peut ressembler à de la performance.</p>
+            <p>Quand tout accélère, on peut ressentir une forme de clarté artificielle : on tranche vite, on répond vite, on agit vite. Cette intensité donne une sensation de contrôle… alors qu'elle masque parfois une baisse de discernement.</p>
           </div>
-          <div class="card tinted-card">
-            <p class="big-quote">Intensité ≠ lucidité</p>
-          </div>
+          <p class="muted" style="margin-top:1rem;">Intensité ≠ lucidité.</p>
           <aside class="notes">
-            Expliquer que certaines personnes deviennent très fonctionnelles dans l'urgence.
-            C'est pour ça que le piège est crédible.
+            C'est une phrase pivot. Laisser une petite pause après l'avoir dite.
           </aside>
         </section>
 
-        <section class="inner-section loop-slide">
-          <p class="kicker">La boucle</p>
-          <div class="loop-steps">
-            <div class="loop-step fragment">Moins d’énergie</div>
-            <div class="arrow fragment">→</div>
-            <div class="loop-step fragment">Plus d’effort</div>
-            <div class="arrow fragment">→</div>
-            <div class="loop-step fragment">Moins de recul</div>
-            <div class="arrow fragment">→</div>
-            <div class="loop-step fragment">Encore moins d’énergie</div>
+        <section class="inner-section">
+          <h3>Pourquoi on continue même quand ça va mal</h3>
+          <div class="ch" style="gap:1rem;">
+            <div class="item stat-card"><span class="value">Contrôle</span><p>Accélérer donne l'impression de reprendre la main.</p></div>
+            <div class="item stat-card"><span class="value">Statut</span><p>Être débordé peut être perçu comme une preuve d'utilité.</p></div>
+            <div class="item stat-card"><span class="value">Déni</span><p>Reconnaître une limite personnelle reste difficile, surtout chez les profils investis.</p></div>
           </div>
           <aside class="notes">
-            Expliquer que beaucoup de gens compensent la fatigue par le contrôle et l'effort.
-            C'est une boucle de compensation, pas de résolution.
+            Parler sans culpabiliser. L'idée n'est pas "tu fais mal", mais "ton cerveau te raconte une histoire très convaincante".
           </aside>
         </section>
 
-        <section class="inner-section grid-slide">
-          <p class="kicker">Important</p>
-          <h3>Ce n’est pas qu’un problème individuel</h3>
-          <div class="grid four">
-            <div class="card fragment"><h4>Charge</h4></div>
-            <div class="card fragment"><h4>Autonomie</h4></div>
-            <div class="card fragment"><h4>Clarté</h4></div>
-            <div class="card fragment"><h4>Soutien</h4></div>
+        <section class="inner-section">
+          <h3>Le cercle vicieux classique</h3>
+          <div class="cv" style="gap:0.8rem; margin-top:1rem;">
+            <div class="card"><strong>Je me sens en retard</strong></div>
+            <div class="card"><strong>Donc j'accélère</strong></div>
+            <div class="card"><strong>Donc je récupère moins</strong></div>
+            <div class="card"><strong>Donc je pense moins clairement</strong></div>
+            <div class="card"><strong>Donc je compense encore plus</strong></div>
           </div>
           <aside class="notes">
-            Dire explicitement qu'il ne s'agit pas de fragilité personnelle.
-            Les conditions de travail comptent énormément.
+            Slide très simple. Presque rythmique. Bien marquer la logique du cycle qui s'auto-entretient.
           </aside>
         </section>
       </section>
 
       <section>
-        <section class="section-break light-break">
-          <p class="eyebrow">Partie 4</p>
-          <h2>Se reconnecter au réel</h2>
-          <p>Les leviers banals qui changent tout</p>
+        <section class="inner-section section-divider">
+          <div class="cv" style="justify-content:center; min-height:100%;">
+            <span class="badge">Partie 4</span>
+            <h2 style="max-width:8em;">Se reconnecter au réel</h2>
+            <p style="max-width:18em; font-size:1em;">Pas avec des injonctions magiques, mais avec des leviers simples et robustes.</p>
+          </div>
           <aside class="notes">
-            Transition plus calme, plus concrète.
+            C'est la partie respiration. Il faut que la salle sente qu'on sort du constat pour aller vers quelque chose de praticable.
           </aside>
         </section>
 
-        <section class="inner-section grid-slide">
-          <p class="kicker">Les vrais leviers</p>
-          <div class="grid four">
-            <div class="card fragment"><h4>Sommeil</h4></div>
-            <div class="card fragment"><h4>Limites</h4></div>
-            <div class="card fragment"><h4>Déconnexion</h4></div>
-            <div class="card fragment"><h4>Sens</h4></div>
+        <section class="inner-section">
+          <h3>Le corps ouvre souvent le ticket avant le cerveau</h3>
+          <div class="ch" style="gap:1rem;">
+            <div class="item card"><strong>Sommeil</strong><p>Tu dors, mais tu ne récupères pas vraiment.</p></div>
+            <div class="item card"><strong>Irritabilité</strong><p>Tout prend trop de place, trop vite.</p></div>
+            <div class="item card"><strong>Concentration</strong><p>Tu lis trois fois la même phrase ou le même ticket.</p></div>
+            <div class="item card"><strong>Corps</strong><p>Migraines, tensions, fatigue diffuse, digestion, dos, nuque.</p></div>
           </div>
           <aside class="notes">
-            Dire que oui, ça semble banal.
-            Mais ce qui est banal n'est pas forcément simple à protéger.
+            Très important : rappeler que ces signaux ne sont pas des détails. Ce sont souvent les premiers logs fiables du système.
           </aside>
         </section>
 
-        <section class="inner-section split-layout">
-          <div class="card">
-            <p class="kicker">Tableau de bord</p>
-            <h3>Le corps avant le discours</h3>
-            <ul class="soft-list">
-              <li class="fragment">Sommeil</li>
-              <li class="fragment">Tensions</li>
-              <li class="fragment">Irritabilité</li>
-              <li class="fragment">Brouillard mental</li>
-            </ul>
-          </div>
-          <div class="card quote-card large-quote-card">
-            <p>Le corps perçoit souvent la dérive avant que le récit mental accepte de la nommer.</p>
+        <section class="inner-section">
+          <h3>Quatre leviers simples</h3>
+          <div class="cv" style="gap:1rem;">
+            <div class="card"><strong>1. Dormir avant d'optimiser</strong><p>Le manque de sommeil n'est pas un détail de lifestyle. C'est une dette cognitive.</p></div>
+            <div class="card"><strong>2. Redonner des frontières au temps</strong><p>Couper les notifications ou fermer l'ordi est parfois un acte de survie professionnelle.</p></div>
+            <div class="card"><strong>3. Réduire les interruptions</strong><p>Moins de fragmentation = plus de clarté = moins d'épuisement.</p></div>
+            <div class="card"><strong>4. Reposer la question du sens</strong><p>À quoi est-ce que je dis oui, exactement ?</p></div>
           </div>
           <aside class="notes">
-            Revenir au concret.
-            Dire que le corps envoie souvent les premiers tickets d'incident.
+            Garder le ton très concret. Pas de solution miracle, juste des points d'appui réalistes.
           </aside>
         </section>
 
-        <section class="inner-section statement-slide">
-          <div class="card center-card statement-card">
-            <h3>Une limite floue</h3>
-            <p class="mega-line">n’est pas une limite</p>
+        <section class="inner-section">
+          <h3>Les limites ne sont pas un aveu de faiblesse</h3>
+          <blockquote>
+            Poser une limite tôt, c'est souvent éviter une rupture brutale plus tard.
+          </blockquote>
+          <div class="ch" style="gap:1rem; margin-top:1rem;">
+            <div class="item quote-card"><p>"Je ne peux pas prendre ce sujet sans décaler autre chose."</p></div>
+            <div class="item quote-card"><p>"Je ne suis pas joignable ce soir."</p></div>
+            <div class="item quote-card"><p>"Là, j'ai besoin d'une vraie pause, pas d'un café."</p></div>
           </div>
           <aside class="notes">
-            Expliquer qu'une bonne intention n'est pas une limite.
-            Une limite doit être visible, formulée, praticable.
-          </aside>
-        </section>
-
-        <section class="inner-section grid-slide">
-          <p class="kicker">Exemples concrets</p>
-          <div class="grid two">
-            <div class="card fragment"><h4>Plages sans notif</h4><p>Créer de vraies zones de continuité.</p></div>
-            <div class="card fragment"><h4>Horaires explicites</h4><p>Dire quand tu es joignable et quand tu ne l’es pas.</p></div>
-            <div class="card fragment"><h4>Délais négociés</h4><p>Ne pas laisser l’urgence décider seule.</p></div>
-            <div class="card fragment"><h4>Créneaux protégés</h4><p>Des moments sans meetings, sans bruit, sans dispersion.</p></div>
-          </div>
-          <aside class="notes">
-            Donner des exemples simples, réalistes, défendables au bureau.
-          </aside>
-        </section>
-
-        <section class="inner-section center-card-slide">
-          <div class="card large-card center-card">
-            <p class="kicker">Question utile</p>
-            <h3>À quoi je dis oui, exactement ?</h3>
-            <p class="muted">Et à quoi je renonce à chaque fois que je dis oui ?</p>
-          </div>
-          <aside class="notes">
-            Introduire la notion de sens sans devenir grandiloquent.
+            Donner des phrases prêtes à l'emploi aide beaucoup. Les gens repartent avec du concret, pas juste une idée abstraite.
           </aside>
         </section>
       </section>
 
       <section>
-        <section class="section-break dark-slide">
-          <p class="eyebrow">Partie 5</p>
-          <h2>Reprogrammer durablement</h2>
-          <p>Prévenir plutôt que réparer</p>
+        <section class="inner-section section-divider">
+          <div class="cv" style="justify-content:center; min-height:100%;">
+            <span class="badge">Partie 5</span>
+            <h2 style="max-width:8em;">Reprogrammer durablement son rapport au travail</h2>
+            <p style="max-width:18em; font-size:1em;">Pas seulement individuellement. Aussi collectivement.</p>
+          </div>
           <aside class="notes">
-            Dernière grande transition.
+            Très important de sortir du seul niveau personnel. Sinon le talk peut paraître injuste ou trop individualisant.
           </aside>
         </section>
 
-        <section class="inner-section grid-slide">
-          <p class="kicker">Une culture plus saine</p>
-          <div class="grid two">
-            <div class="card fragment"><h4>Charge visible</h4><p>Rendre le trop-plein discutable.</p></div>
-            <div class="card fragment"><h4>Droit au non</h4><p>Ne pas récompenser seulement la surchauffe.</p></div>
-            <div class="card fragment"><h4>Récupération légitime</h4><p>Le repos n’est pas une faiblesse.</p></div>
-            <div class="card fragment"><h4>Aide normale</h4><p>Demander du soutien sans perdre en crédibilité.</p></div>
+        <section class="inner-section">
+          <h3>Une culture saine tient à des choses visibles</h3>
+          <div class="cv" style="gap:1rem;">
+            <div class="card"><strong>Charge explicite</strong><p>Ce qui est pris, ce qui est bloqué, ce qui est en trop doit être visible.</p></div>
+            <div class="card"><strong>Droit à la déconnexion</strong><p>Pas comme slogan RH, mais comme pratique réelle et crédible.</p></div>
+            <div class="card"><strong>Aide sans coût symbolique</strong><p>Demander du support ne doit pas diminuer ta valeur perçue.</p></div>
+            <div class="card"><strong>Managers qui régulent</strong><p>Pas seulement des gens qui redistribuent des tâches.</p></div>
           </div>
           <aside class="notes">
-            Dire que la prévention durable est aussi collective.
+            Tu peux ici élargir à devs, managers, freelances. Chacun a une marge d'action, mais pas la même.
           </aside>
         </section>
 
-        <section class="inner-section checklist-slide">
-          <div class="card large-card">
-            <p class="kicker">Le kit minimal</p>
-            <ul class="check-list">
-              <li class="fragment">1 signal faible à surveiller</li>
-              <li class="fragment">1 limite claire à poser</li>
-              <li class="fragment">1 habitude à protéger</li>
-              <li class="fragment">1 personne à prévenir avant de déraper</li>
-            </ul>
+        <section class="inner-section">
+          <h3>Le kit minimal à emporter demain</h3>
+          <div class="ch" style="gap:1rem; margin-top:1rem;">
+            <div class="item stat-card"><span class="value">1</span><p>Un signal faible personnel à surveiller.</p></div>
+            <div class="item stat-card"><span class="value">1</span><p>Une limite simple à verbaliser cette semaine.</p></div>
+            <div class="item stat-card"><span class="value">1</span><p>Une habitude de récupération à protéger vraiment.</p></div>
+            <div class="item stat-card"><span class="value">1</span><p>Une personne à prévenir avant que ça déborde.</p></div>
           </div>
           <aside class="notes">
-            Demander à la salle de repartir avec ces 4 choses au minimum.
+            Très bon moment pour ralentir et faire atterrir le talk. La salle doit pouvoir repartir avec quelque chose de faisable.
           </aside>
         </section>
       </section>
 
-      <section class="hero dark-slide final-slide">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="hero-wrap">
-          <p class="eyebrow">Clôture</p>
-          <h2 class="final-line">Le burn-out ne commence pas quand on tombe.</h2>
-          <h3 class="final-subline">Il commence quand on s’habitue à vivre en apnée.</h3>
-          <p class="hero-lead">Merci 💙</p>
-          <p class="footer-meta">Burn-out.exe · Agile Tour Rennes · 3 juin 2026</p>
+      <section class="section-dark">
+        <div class="cv" style="justify-content:space-between; min-height:100%;">
+          <div>
+            <span class="badge">Clôture</span>
+            <h2 style="max-width:8.5em;">Le burn-out ne commence pas quand on tombe.</h2>
+            <p style="font-size:1em; max-width:17em;">Il commence souvent quand on s'habitue à vivre en apnée et à appeler ça du professionnalisme.</p>
+          </div>
+          <div class="card" style="max-width:16em; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12);">
+            <p style="color:#eef4ff;">Merci 🙏</p>
+            <p style="color:#eef4ff;">Pierre FERVEL</p>
+            <p style="color:rgba(238,244,255,0.72); font-size:0.7em;">Agile Tour Rennes · mercredi 3 juin 2026</p>
+          </div>
         </div>
         <aside class="notes">
-          Finir calmement.
-          Revenir à l'idée qu'on ne cherche pas à devenir invincible, mais plus lucide plus tôt.
+          Fin calme. Pas besoin d'en rajouter. Laisser la phrase respirer, remercier, puis ouvrir vers les questions.
         </aside>
       </section>
 
