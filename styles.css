@@ -297,7 +297,7 @@ body {
 
 .emoji-list li {
   position: relative;
-  padding-left: 2rem;
+  padding-left: 3rem;
   margin-bottom: 0.8rem;
 }
 
@@ -445,4 +445,48 @@ body {
 ::selection {
   background: var(--r-selection-background-color);
   color: var(--r-selection-color);
+}
+
+.title-slide .title-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-width: 360px;
+  max-width: 500px;
+  height: 100%;
+}
+
+.title-slide .title-visual {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.title-slide .title-visual img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35));
+  opacity: 0.95;
+}
+
+.title-slide .quote-card {
+  width: 100%;
+}
+
+.vicious-flow .card {
+  display: flex;
+  justify-content: center;
+}
+
+.vicious-flow .chevron-down {
+  font-size: 1.5em;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--color-accent);
 }

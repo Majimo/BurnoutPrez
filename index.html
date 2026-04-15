@@ -15,21 +15,31 @@
     <div class="slides">
 
       <section class="no-blur">
-        <div class="ch" style="height:100%; align-items:end; gap:3rem;">
+        <div class="ch title-slide" style="height:100%; align-items:end; gap:3rem;">
           <div class="item cv" style="justify-content:space-between; min-height:100%;">
             <div>
               <span class="badge">Agile Tour Rennes · 3 juin 2026</span>
               <h1 style="margin-top:0.5em; max-width:8.5em;">Burn-out.exe</h1>
-              <h2 style="max-width:11em; color:rgba(238,244,255,0.9);">quand ton cerveau fait un kernel panic 🧠💥</h2>
+              <h2 style="max-width:11em; color:rgba(238,244,255,0.9);">
+                quand ton cerveau fait un kernel panic 🧠💥
+              </h2>
             </div>
+
             <div>
               <p class="p-titre">Pierre FERVEL</p>
               <p class="p-titre">Développeur · speaker · survivant fonctionnel des sprints absurdes</p>
             </div>
           </div>
-          <div class="item">
-            <div class="quote-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12); color:#eef4ff; margin-top:8rem;">
-              <p style="font-size:1.05em; color:#eef4ff;">On croit gérer. On optimise. On tient. Puis un jour, le système ne répond plus.</p>
+
+          <div class="item title-aside">
+            <div class="title-visual">
+              <img src="assets/cerveau.png" alt="Illustration d’un cerveau en surcharge comme un système informatique en panne">
+            </div>
+
+            <div class="quote-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12); color:#eef4ff; margin-top:2rem;">
+              <p style="font-size:1.05em; color:#eef4ff;">
+                On croit gérer. On optimise. On tient. Puis un jour, le système ne répond plus.
+              </p>
             </div>
           </div>
         </div>
@@ -97,7 +107,7 @@
             <div class="item stat-card"><span class="value">14 tabs</span><p>Tu jongles entre Slack, mail, ticketing, CI, notes et calendrier.</p></div>
             <div class="item stat-card"><span class="value">23:48</span><p>Tu termines enfin "juste le dernier truc" avant de dormir.</p></div>
           </div>
-          <p class="muted" style="margin-top:1rem;">Et le plus pervers, c'est qu'on appelle souvent ça : être impliqué.</p>
+          <p class="muted" style="margin-top:3rem;">Et le plus pervers, c'est qu'on appelle souvent ça : être impliqué.</p>
           <aside class="notes">
           <p><strong>Timing slide 3 · 04:30–05:30</strong></p>
           <p><strong>Message clé : déclencher la reconnaissance immédiate du quotidien</strong></p>
@@ -429,12 +439,24 @@
 
         <section class="inner-section">
           <h3>Le cercle vicieux classique</h3>
-          <div class="cv" style="gap:0.8rem; margin-top:1rem;">
+          <div class="cv vicious-flow" style="gap:0.8rem; margin-top:1rem;">
             <div class="card"><strong>Je me sens en retard</strong></div>
-            <div class="card"><strong>Donc j'accélère</strong></div>
-            <div class="card"><strong>Donc je récupère moins</strong></div>
-            <div class="card"><strong>Donc je pense moins clairement</strong></div>
-            <div class="card"><strong>Donc je compense encore plus</strong></div>
+            <span class="fragment">
+              <div class="chevron-down">v</div>
+              <div class="card"><strong>Donc j'accélère</strong></div>
+            </span>
+            <span class="fragment">
+              <div class="chevron-down">v</div>
+              <div class="card"><strong>Donc je récupère moins</strong></div>
+            </span>
+            <span class="fragment">
+              <div class="chevron-down">v</div>
+              <div class="card"><strong>Donc je pense moins clairement</strong></div>
+            </span>
+            <span class="fragment">
+              <div class="chevron-down">v</div>
+              <div class="card"><strong>Donc je compense encore plus</strong></div>
+            </span>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 16 · 32:00–33:00</strong></p>
@@ -589,13 +611,15 @@
 
         <section class="inner-section">
           <h3>Le kit minimal à emporter demain</h3>
-          <div class="ch" style="gap:1rem; margin-top:1rem;">
-            <div class="item stat-card fragment"><span class="value">1</span><p>Un signal faible personnel à surveiller.</p></div>
-            <div class="item stat-card fragment"><span class="value">2</span><p>Une limite simple à verbaliser cette semaine.</p></div>
-          </div>
-          <div class="ch" style="gap:1rem; margin-top:1rem;">
-            <div class="item stat-card fragment"><span class="value">3</span><p>Une habitude de récupération à protéger vraiment.</p></div>
-            <div class="item stat-card fragment"><span class="value">4</span><p>Une personne à prévenir avant que ça déborde.</p></div>
+          <div style="display:flex;justify-content:space-around;align-items:center;flex-direction:column;height:80%;">
+            <div class="ch" style="gap:5rem;width:70%;">
+              <div class="item stat-card fragment"><span class="value">1</span><p>Un signal faible personnel à surveiller.</p></div>
+              <div class="item stat-card fragment"><span class="value">2</span><p>Une limite simple à verbaliser cette semaine.</p></div>
+            </div>
+            <div class="ch" style="gap:5rem;width:70%;">
+              <div class="item stat-card fragment"><span class="value">3</span><p>Une habitude de récupération à protéger vraiment.</p></div>
+              <div class="item stat-card fragment"><span class="value">4</span><p>Une personne à prévenir avant que ça déborde.</p></div>
+            </div>
           </div>
           <aside class="notes">
             Ici, parler lentement.
@@ -614,7 +638,7 @@
       <section class="section-dark">
         <div class="cv" style="justify-content:space-between; min-height:100%;">
           <div>
-            <span class="badge">Clôture</span>
+            <span class="badge">Conclusions</span>
             <h2 style="max-width:8.5em;">Le burn-out ne commence pas quand on tombe.</h2>
             <p style="font-size:1em; max-width:17em;">Il commence souvent quand on s'habitue à vivre en apnée et à appeler ça du professionnalisme.</p>
           </div>
