@@ -111,7 +111,11 @@ body {
 
 .reveal h1 { font-size: 2.25em; }
 .reveal h2 { font-size: 1.55em; }
-.reveal h3 { font-size: 1.18em; }
+.reveal h3 { 
+  font-size: 1.18em; 
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
 .reveal h4 { font-size: 0.88em; letter-spacing: -0.02em; }
 
 .reveal p,
@@ -144,7 +148,7 @@ body {
 .reveal li { margin: 0.38em 0; }
 
 .reveal blockquote {
-  width: 100%;
+  width: auto;
   padding: 1.1em 1.3em;
   border-left: 6px solid var(--color-accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -204,7 +208,7 @@ body {
 }
 
 .inner-section {
-  padding: 0 !important;
+  padding: 1em !important;
 }
 
 .ch,
