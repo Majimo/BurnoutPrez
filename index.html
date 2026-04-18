@@ -6,38 +6,47 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <title>Burn-out.exe : quand ton cerveau fait un kernel panic 🧠💥</title>
   <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
-  <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css" />
-  <link rel="stylesheet" href="node_modules/highlight.js/styles/github.css" />
+  <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/simple.css" />
+  <link rel="stylesheet" href="node_modules/highlight.js/styles/github-dark.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="reveal">
     <div class="slides">
 
+      <!-- ════════════════════════════════════
+           SLIDE TITRE
+           @status  kernel_panic :: imminent
+           ════════════════════════════════════ -->
       <section class="no-blur">
         <div class="ch title-slide" style="height:100%; align-items:end; gap:3rem;">
           <div class="item cv" style="justify-content:space-between; min-height:100%;">
             <div>
-              <span class="badge">Agile Tour Rennes · 3 juin 2026</span>
+              <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:1.2em;font-size:0.38em;">
+                <span class="jd-open">/**</span><br>
+                &nbsp;<span class="jd-tag"> * @event</span>   <span class="jd-val">Agile Tour Rennes · 3 juin 2026</span><br>
+                &nbsp;<span class="jd-tag"> * @speaker</span> <span class="jd-val">Pierre FERVEL</span><br>
+                &nbsp;<span class="jd-tag"> * @status</span>  <span class="jd-val">kernel_panic :: imminent</span><br>
+                <span class="jd-close"> */</span>
+              </div>
+              <span class="badge">burnout.exe</span>
               <h1 style="margin-top:0.5em; max-width:8.5em;">Burn-out.exe</h1>
               <h2 style="max-width:11em; color:rgba(238,244,255,0.9);">
                 quand ton cerveau fait un kernel panic 🧠💥
               </h2>
             </div>
-
             <div>
               <p class="p-titre">Pierre FERVEL</p>
               <p class="p-titre">Développeur · speaker · survivant fonctionnel des sprints absurdes</p>
             </div>
           </div>
-
           <div class="item title-aside">
             <div class="title-visual">
-              <img src="assets/cerveau.png" alt="Illustration d’un cerveau en surcharge comme un système informatique en panne">
+              <img src="assets/cerveau.png" alt="Illustration d'un cerveau en surcharge comme un système informatique en panne">
             </div>
-
-            <div class="quote-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12); color:#eef4ff; margin-top:2rem;">
-              <p style="font-size:1.05em; color:#eef4ff;">
+            <div class="trap-card" style="margin-top:2rem; border-left:3px solid var(--violet); border-radius:0 var(--radius-md) var(--radius-md) 0;">
+              <span class="trap-idx">log[init]</span>
+              <p style="font-size:1.05em; color:var(--text);">
                 On croit gérer. On optimise. On tient. Puis un jour, le système ne répond plus.
               </p>
             </div>
@@ -65,6 +74,9 @@
         </aside>
       </section>
 
+      <!-- ════════════════════════════════════
+           INTRODUCTION
+           ════════════════════════════════════ -->
       <section>
         <section class="inner-section">
           <span class="badge">Introduction</span>
@@ -72,7 +84,8 @@
           <blockquote>
             Le burn-out n'est pas un bug individuel. C'est souvent la conséquence logique d'un mode de travail qu'on a appris à considérer comme normal.
           </blockquote>
-          <div class="card fragment" style="margin-top:1.25rem;">
+          <div class="trap-card fragment" style="margin-top:1.25rem;">
+            <span class="trap-idx">plan[0..2]</span>
             <ul class="emoji-list">
               <li data-icon="🧩">On va regarder les <strong>signaux faibles</strong> avant le crash.</li>
               <li data-icon="🧠">On va comprendre pourquoi notre cerveau <strong>collabore parfois avec le problème</strong>.</li>
@@ -103,9 +116,21 @@
           <span class="badge">Introduction</span>
           <h3>La scène qu'on connaît tous</h3>
           <div class="ch" style="gap:1.25rem; margin-top:1rem;">
-            <div class="item stat-card"><span class="value">09:12</span><p>Tu réponds à un "petit message rapide" en ouvrant l'ordi.</p></div>
-            <div class="item stat-card"><span class="value">14 tabs</span><p>Tu jongles entre Slack, mail, ticketing, CI, notes et calendrier.</p></div>
-            <div class="item stat-card"><span class="value">23:48</span><p>Tu termines enfin "juste le dernier truc" avant de dormir.</p></div>
+            <div class="item trap-card">
+              <span class="trap-idx">classical[0]</span>
+              <span class="value">09:12</span>
+              <p>Tu réponds à un "petit message rapide" en ouvrant l'ordi.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">classical[1]</span>
+              <span class="value">14 tabs</span>
+              <p>Tu jongles entre Slack, mail, ticketing, CI, notes et calendrier.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">classical[2]</span>
+              <span class="value">23:48</span>
+              <p>Tu termines enfin "juste le dernier truc" avant de dormir.</p>
+            </div>
           </div>
           <p class="muted" style="margin-top:3rem;">Et le plus pervers, c'est qu'on appelle souvent ça : être impliqué.</p>
           <aside class="notes">
@@ -126,10 +151,16 @@
         </section>
       </section>
 
+      <!-- ════════════════════════════════════
+           PARTIE 1 — WARN
+           @throws  BrouillardQuotidienException
+           ════════════════════════════════════ -->
       <section>
-        <section class="inner-section section-divider">
+        <section class="inner-section section-divider part-1"
+                 data-jd-tag="@throws"
+                 data-jd-val="BrouillardQuotidienException">
           <div class="cv" style="justify-content:center; min-height:100%;">
-            <span class="badge">Partie 1</span>
+            <span class="badge">⚠ WARN — Partie 1</span>
             <h2 style="max-width:8em;">Le brouillard du quotidien</h2>
             <p style="max-width:18em; font-size:1em;">Pourquoi on ne voit pas venir ce qui nous épuise.</p>
           </div>
@@ -150,13 +181,26 @@
 
         <section class="inner-section">
           <h3>Le burn-out n'arrive presque jamais d'un coup</h3>
-          <div class="card">
+          <div class="trap-card">
+            <span class="trap-idx">context[0]</span>
             <p>On imagine souvent un effondrement spectaculaire. En réalité, c'est plutôt une accumulation : sommeil un peu plus court, irritabilité un peu plus haute, récupération un peu plus faible, sens un peu plus flou.</p>
           </div>
-          <div class="ch" style="margin-top:1rem; gap:1rem;">
-            <div class="item quote-card"><strong>Semaine 1</strong><p>"Je suis juste fatigué."</p></div>
-            <div class="item quote-card"><strong>Semaine 6</strong><p>"Je vais tenir jusqu'à la prochaine deadline."</p></div>
-            <div class="item quote-card"><strong>Semaine 20</strong><p>"Je ne me reconnais plus trop, mais ça ira après."</p></div>
+          <div class="trap-grid" style="margin-top:6rem;">
+            <div class="trap-card">
+              <span class="trap-idx">log[semaine::1]</span>
+              <strong>Semaine 1</strong>
+              <p>"Je suis juste fatigué."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">log[semaine::6]</span>
+              <strong>Semaine 6</strong>
+              <p>"Je vais tenir jusqu'à la prochaine deadline."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">log[semaine::20]</span>
+              <strong>Semaine 20</strong>
+              <p>"Je ne me reconnais plus trop, mais ça ira après."</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 5 · 08:00–10:30</strong></p>
@@ -181,10 +225,22 @@
 
         <section class="inner-section">
           <h3>Pourquoi on ne le voit pas venir</h3>
-          <div class="cv" style="gap:1rem; margin-top:1rem;">
-            <div class="card"><strong>Habituation</strong><p>Quand la surcharge devient le décor quotidien, elle cesse d'être perçue comme un signal d'alerte.</p></div>
-            <div class="card"><strong>Valorisation</strong><p>Dans beaucoup d'environnements, être débordé ressemble à une preuve d'importance.</p></div>
-            <div class="card"><strong>Morcellement</strong><p>On n'a pas un gros choc. On a cent micro-renoncements : sommeil, pauses, corps, limites, concentration.</p></div>
+          <div class="trap-grid" style="margin-top:1rem; grid-template-columns: repeat(2,1fr); row-gap: 5rem;">
+            <div class="trap-card fragment">
+              <span class="trap-idx">cause[0]</span>
+              <strong>Habituation</strong>
+              <p>Quand la surcharge devient le décor quotidien, elle cesse d'être perçue comme un signal d'alerte.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">cause[1]</span>
+              <strong>Valorisation</strong>
+              <p>Dans beaucoup d'environnements, être débordé ressemble à une preuve d'importance.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">cause[2]</span>
+              <strong>Morcellement</strong>
+              <p>On n'a pas un gros choc. On a cent micro-renoncements : sommeil, pauses, corps, limites, concentration.</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 6 · 10:30–13:00</strong></p>
@@ -208,18 +264,30 @@
 
         <section class="inner-section">
           <h3>Les trois signaux classiques</h3>
-          <div class="ch" style="gap:1rem;">
-            <div class="item stat-card">
-              <span class="value">1</span>
-              <p><strong>Épuisement</strong><br />Tu récupères moins bien, même quand tu t'arrêtes.</p>
+          <div class="trap-grid" style="grid-template-columns: repeat(2,1fr); row-gap: 5rem;">
+            <div class="item trap-card">
+              <span class="trap-idx">signal[0]</span>
+              <div class="numbered-title"><span class="value">1</span>
+              <span class="bolded-title">Épuisement</span></div>
+              <p>
+                Tu récupères moins bien, même quand tu t'arrêtes.
+              </p>
             </div>
-            <div class="item stat-card">
-              <span class="value">2</span>
-              <p><strong>Détachement</strong><br />Tu deviens plus cynique, plus sec, plus distant.</p>
+            <div class="item trap-card">
+              <span class="trap-idx">signal[1]</span>
+              <div class="numbered-title"><span class="value">2</span>
+              <span class="bolded-title">Détachement</span></div>
+              <p>
+                Tu deviens plus cynique, plus sec, plus distant.
+              </p>
             </div>
-            <div class="item stat-card">
-              <span class="value">3</span>
-              <p><strong>Inefficacité</strong><br />Tu travailles plus, mais avec une sensation croissante de brouillard.</p>
+            <div class="item trap-card">
+              <span class="trap-idx">signal[2]</span>
+              <div class="numbered-title"><span class="value">3</span>
+              <span class="bolded-title">Inefficacité</span></div>
+              <p>
+                Tu travailles plus, mais avec une sensation croissante de brouillard.
+              </p>
             </div>
           </div>
           <aside class="notes">
@@ -242,10 +310,16 @@
         </section>
       </section>
 
+      <!-- ════════════════════════════════════
+           PARTIE 2 — ERROR
+           @throws  PiegesModernesException
+           ════════════════════════════════════ -->
       <section>
-        <section class="inner-section section-divider">
+        <section class="inner-section section-divider part-2"
+                 data-jd-tag="@throws"
+                 data-jd-val="PiegesModernesException">
           <div class="cv" style="justify-content:center; min-height:100%;">
-            <span class="badge">Partie 2</span>
+            <span class="badge">✖ ERROR — Partie 2</span>
             <h2 style="max-width:8em;">Les 10 pièges du travail moderne</h2>
             <p style="max-width:18em; font-size:1em;">Ce qu'on applaudit parfois, avant d'en payer le prix.</p>
           </div>
@@ -262,11 +336,29 @@
         </section>
 
         <section class="inner-section">
+          <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:0.6em;font-size:0.38em;">
+            <span class="jd-open">/**</span><br>
+            &nbsp;<span class="jd-tag"> * @section</span> <span class="jd-val">pièges courants</span><br>
+            &nbsp;<span class="jd-tag"> * @index</span>   <span class="jd-val">0..2</span><br>
+            <span class="jd-close"> */</span>
+          </div>
           <h3>Quelques Pièges</h3>
-          <div class="cv" style="gap:1rem;">
-            <div class="card fragment"><strong>1. Toujours dispo</strong><p>Tu ne travailles plus : tu restes joignable en permanence.</p></div>
-            <div class="card fragment"><strong>2. Répondre vite = bien travailler</strong><p>Tu confonds vitesse de réaction et qualité de production.</p></div>
-            <div class="card fragment"><strong>3. Ne jamais être hors ligne</strong><p>Le cerveau garde une boucle ouverte, même quand tu es censé être ailleurs.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2, 1fr); row-gap: 5rem;">
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[0]</span>
+              <strong>Toujours dispo</strong>
+              <p>Tu ne travailles plus : tu restes joignable en permanence.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[1]</span>
+              <strong>Répondre vite = bien travailler</strong>
+              <p>Tu confonds vitesse de réaction et qualité de production.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[2]</span>
+              <strong>Ne jamais être hors ligne</strong>
+              <p>Le cerveau garde une boucle ouverte, même quand tu es censé être ailleurs.</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 9 · 15:00–18:00</strong></p>
@@ -274,7 +366,7 @@
           <p><strong>Rythme : dynamique, connivence public</strong></p>
           <p><strong>Balises :</strong> [interaction public]</p>
           Énumérer avec un peu de rythme, presque comme une revue d'erreurs système.
-            
+
             Pour le premier piège :
             "Toujours dispo, c'est souvent présenté comme du professionnalisme. En vrai, c'est surtout une manière d'empêcher ton cerveau d'avoir un vrai mode off."
             
@@ -287,11 +379,29 @@
         </section>
 
         <section class="inner-section">
+          <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:0.6em;font-size:0.38em;">
+            <span class="jd-open">/**</span><br>
+            &nbsp;<span class="jd-tag"> * @section</span> <span class="jd-val">pièges courants</span><br>
+            &nbsp;<span class="jd-tag"> * @index</span>   <span class="jd-val">3..5</span><br>
+            <span class="jd-close"> */</span>
+          </div>
           <h3>Quelques Pièges</h3>
-          <div class="cv" style="gap:1rem;">
-            <div class="card fragment"><strong>4. Travailler plus = produire plus</strong><p>À partir d'un certain point, on ajoute surtout de la fatigue, de l'erreur et de la dette.</p></div>
-            <div class="card fragment"><strong>5. Dire oui à tout</strong><p>Chaque oui non arbitrée devient souvent un non invisible à ton énergie.</p></div>
-            <div class="card fragment"><strong>6. Confondre implication et sacrifice</strong><p>S'engager n'oblige pas à se consumer.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2, 1fr); row-gap: 5rem;">
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[3]</span>
+              <strong>Travailler plus = produire plus</strong>
+              <p>À partir d'un certain point, on ajoute surtout de la fatigue, de l'erreur et de la dette.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[4]</span>
+              <strong>Dire oui à tout</strong>
+              <p>Chaque oui non arbitrée devient souvent un non invisible à ton énergie.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[5]</span>
+              <strong>Confondre implication et sacrifice</strong>
+              <p>S'engager n'oblige pas à se consumer.</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 10 · 18:00–21:00</strong></p>
@@ -315,12 +425,34 @@
         </section>
 
         <section class="inner-section">
+          <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:0.6em;font-size:0.38em;">
+            <span class="jd-open">/**</span><br>
+            &nbsp;<span class="jd-tag"> * @section</span> <span class="jd-val">pièges courants</span><br>
+            &nbsp;<span class="jd-tag"> * @index</span>   <span class="jd-val">6..9</span><br>
+            <span class="jd-close"> */</span>
+          </div>
           <h3>Quelques Pièges</h3>
-          <div class="cv" style="gap:1rem;">
-            <div class="card fragment"><strong>7. Ignorer les bugs physiques</strong><p>Le corps remonte des alertes bien avant le crash : sommeil, tensions, digestion, irritabilité.</p></div>
-            <div class="card fragment"><strong>8. Traiter le repos comme une récompense</strong><p>Comme si respirer devait se mériter.</p></div>
-            <div class="card fragment"><strong>9. Mesurer sa valeur à sa productivité</strong><p>Quand tu ralentis, tu te sens moins valable.</p></div>
-            <div class="card fragment"><strong>10. Tout remettre à après</strong><p>"Je gère après la release" est souvent une boucle sans fin.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2, 1fr); row-gap: 5rem;">
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[6]</span>
+              <strong>Ignorer les bugs physiques</strong>
+              <p>Le corps remonte des alertes bien avant le crash : sommeil, tensions, digestion, irritabilité.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[7]</span>
+              <strong>Traiter le repos comme une récompense</strong>
+              <p>Comme si respirer devait se mériter.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[8]</span>
+              <strong>Mesurer sa valeur à sa productivité</strong>
+              <p>Quand tu ralentis, tu te sens moins valable.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="trap-idx">trap[9]</span>
+              <strong>Tout remettre à après</strong>
+              <p>"Je gère après la release" est souvent une boucle sans fin.</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 11 · 21:00–23:00</strong></p>
@@ -342,10 +474,19 @@
           <blockquote>
             On glorifie parfois la résistance à l'absurde, alors qu'on devrait plutôt valoriser la capacité à poser des limites intelligentes.
           </blockquote>
-          <div class="ch" style="margin-top:1rem; gap:1rem;">
-            <div class="item quote-card"><p>"Je dors après le sprint."</p></div>
-            <div class="item quote-card"><p>"Je mange après ce call."</p></div>
-            <div class="item quote-card"><p>"Je me repose après la prochaine phase."</p></div>
+          <div class="trap-grid" style="margin-top:1rem; gap: 3rem;">
+            <div class="trap-card">
+              <span class="trap-idx">msg[0]</span>
+              <p>"Je dors après le sprint."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">msg[1]</span>
+              <p>"Je mange après ce call."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">msg[2]</span>
+              <p>"Je me repose après la prochaine phase."</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 12 · 23:00–24:00</strong></p>
@@ -368,10 +509,16 @@
         </section>
       </section>
 
+      <!-- ════════════════════════════════════
+           PARTIE 3 — FATAL
+           @throws  SystemCrashFatalException
+           ════════════════════════════════════ -->
       <section>
-        <section class="inner-section section-divider">
+        <section class="inner-section section-divider part-3"
+                 data-jd-tag="@throws"
+                 data-jd-val="SystemCrashFatalException">
           <div class="cv" style="justify-content:center; min-height:100%;">
-            <span class="badge">Partie 3</span>
+            <span class="badge">☠ FATAL — Partie 3</span>
             <h2 style="max-width:8em;">L'illusion du contrôle</h2>
             <p style="max-width:18em; font-size:1em;">Pourquoi notre cerveau adore parfois les stratégies qui nous abîment.</p>
           </div>
@@ -389,10 +536,15 @@
 
         <section class="inner-section">
           <h3>Le stress donne une impression de maîtrise</h3>
-          <div class="card">
+          <div class="trap-card">
+            <span class="trap-idx">context[0]</span>
             <p>Quand tout accélère, on peut ressentir une forme de clarté artificielle : on tranche vite, on répond vite, on agit vite. Cette intensité donne une sensation de contrôle… alors qu'elle masque parfois une baisse de discernement.</p>
           </div>
-          <p class="muted" style="margin-top:1rem;">Intensité ≠ lucidité.</p>
+          <div class="warning-statement fragment">
+            <span class="ws-icon">⚠️</span>
+            <span class="ws-text">Intensité <span class="ws-op">!==</span> Lucidité</span>
+          </div>
+          <!-- <p class="muted" style="margin-top:1rem;">Intensité !== lucidité.</p> -->
           <aside class="notes">
           <p><strong>Timing slide 14 · 26:30–29:00</strong></p>
           <p><strong>Message clé : expliquer que le stress peut mimer le contrôle</strong></p>
@@ -413,10 +565,22 @@
 
         <section class="inner-section">
           <h3>Pourquoi on continue même quand ça va mal</h3>
-          <div class="ch" style="gap:1rem;">
-            <div class="item stat-card"><span class="value">Contrôle</span><p>Accélérer donne l'impression de reprendre la main.</p></div>
-            <div class="item stat-card"><span class="value">Statut</span><p>Être débordé peut être perçu comme une preuve d'utilité.</p></div>
-            <div class="item stat-card"><span class="value">Déni</span><p>Reconnaître une limite personnelle reste difficile, surtout chez les profils investis.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(1,1fr); gap: 5rem;">
+            <div class="item trap-card">
+              <span class="trap-idx">denial[0]</span>
+              <span class="value">Contrôle</span>
+              <p>Accélérer donne l'impression de reprendre la main.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">denial[1]</span>
+              <span class="value">Statut</span>
+              <p>Être débordé peut être perçu comme une preuve d'utilité.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">denial[2]</span>
+              <span class="value">Déni</span>
+              <p>Reconnaître une limite personnelle reste difficile, surtout chez les profils investis.</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 15 · 29:00–32:00</strong></p>
@@ -440,22 +604,22 @@
         <section class="inner-section">
           <h3>Le cercle vicieux classique</h3>
           <div class="cv vicious-flow" style="gap:0.8rem; margin-top:1rem;">
-            <div class="card"><strong>Je me sens en retard</strong></div>
+            <div class="trap-card step"><span class="trap-idx">step[0]</span><strong>Je me sens en retard</strong></div>
             <span class="fragment">
-              <div class="chevron-down">v</div>
-              <div class="card"><strong>Donc j'accélère</strong></div>
+              <!-- <div class="chevron-down">v</div> -->
+              <div class="trap-card step"><span class="trap-idx">step[1]</span><strong>Donc j'accélère</strong></div>
             </span>
             <span class="fragment">
-              <div class="chevron-down">v</div>
-              <div class="card"><strong>Donc je récupère moins</strong></div>
+              <!-- <div class="chevron-down">v</div> -->
+              <div class="trap-card step"><span class="trap-idx">step[2]</span><strong>Donc je récupère moins</strong></div>
             </span>
             <span class="fragment">
-              <div class="chevron-down">v</div>
-              <div class="card"><strong>Donc je pense moins clairement</strong></div>
+              <!-- <div class="chevron-down">v</div> -->
+              <div class="trap-card step"><span class="trap-idx">step[3]</span><strong>Donc je pense moins clairement</strong></div>
             </span>
             <span class="fragment">
-              <div class="chevron-down">v</div>
-              <div class="card"><strong>Donc je compense encore plus</strong></div>
+              <!-- <div class="chevron-down">v</div> -->
+              <div class="trap-card step"><span class="trap-idx">step[4]</span><strong>Donc je compense encore plus</strong></div>
             </span>
           </div>
           <aside class="notes">
@@ -474,10 +638,16 @@
         </section>
       </section>
 
+      <!-- ════════════════════════════════════
+           PARTIE 4 — INFO
+           @returns LeviersConcrets[]
+           ════════════════════════════════════ -->
       <section>
-        <section class="inner-section section-divider">
+        <section class="inner-section section-divider part-4"
+                 data-jd-tag="@returns"
+                 data-jd-val="LeviersConcrets[]">
           <div class="cv" style="justify-content:center; min-height:100%;">
-            <span class="badge">Partie 4</span>
+            <span class="badge">ℹ INFO — Partie 4</span>
             <h2 style="max-width:8em;">Se reconnecter au réel</h2>
             <p style="max-width:18em; font-size:1em;">Pas avec des injonctions magiques, mais avec des leviers simples et robustes.</p>
           </div>
@@ -495,11 +665,27 @@
 
         <section class="inner-section">
           <h3>Le corps ouvre souvent le ticket avant le cerveau</h3>
-          <div class="ch" style="gap:1rem;">
-            <div class="item card"><strong>Sommeil</strong><p>Tu dors, mais tu ne récupères pas vraiment.</p></div>
-            <div class="item card"><strong>Irritabilité</strong><p>Tout prend trop de place, trop vite.</p></div>
-            <div class="item card"><strong>Concentration</strong><p>Tu lis trois fois la même phrase ou le même ticket.</p></div>
-            <div class="item card"><strong>Corps</strong><p>Migraines, tensions, fatigue diffuse, digestion, dos, nuque.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2,1fr); row-gap: 5rem;">
+            <div class="item trap-card">
+              <span class="trap-idx">signal[0]</span>
+              <strong>Sommeil</strong>
+              <p>Tu dors, mais tu ne récupères pas vraiment.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">signal[1]</span>
+              <strong>Irritabilité</strong>
+              <p>Tout prend trop de place, trop vite.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">signal[2]</span>
+              <strong>Concentration</strong>
+              <p>Tu lis trois fois la même phrase ou le même ticket.</p>
+            </div>
+            <div class="item trap-card">
+              <span class="trap-idx">signal[3]</span>
+              <strong>Corps</strong>
+              <p>Migraines, tensions, fatigue diffuse, digestion, dos, nuque.</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 18 · 36:30–39:00</strong></p>
@@ -521,11 +707,27 @@
 
         <section class="inner-section">
           <h3>Quatre leviers simples</h3>
-          <div class="cv" style="gap:1rem;">
-            <div class="card"><strong>1. Dormir avant d'optimiser</strong><p>Le manque de sommeil n'est pas un détail de lifestyle. C'est une dette cognitive.</p></div>
-            <div class="card"><strong>2. Redonner des frontières au temps</strong><p>Couper les notifications ou fermer l'ordi est parfois un acte de survie professionnelle.</p></div>
-            <div class="card"><strong>3. Réduire les interruptions</strong><p>Moins de fragmentation = plus de clarté = moins d'épuisement.</p></div>
-            <div class="card"><strong>4. Reposer la question du sens</strong><p>À quoi est-ce que je dis oui, exactement ?</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2,1fr); row-gap: 5rem;">
+            <div class="trap-card">
+              <span class="trap-idx">levier[0]</span>
+              <strong>Dormir avant d'optimiser</strong>
+              <p>Le manque de sommeil n'est pas un détail de lifestyle. C'est une dette cognitive.</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">levier[1]</span>
+              <strong>Redonner des frontières au temps</strong>
+              <p>Couper les notifications ou fermer l'ordi est parfois un acte de survie professionnelle.</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">levier[2]</span>
+              <strong>Réduire les interruptions</strong>
+              <p>Moins de fragmentation = plus de clarté = moins d'épuisement.</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">levier[3]</span>
+              <strong>Reposer la question du sens</strong>
+              <p>À quoi est-ce que je dis oui, exactement ?</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 19 · 39:00–42:00</strong></p>
@@ -547,10 +749,19 @@
           <blockquote>
             Poser une limite tôt, c'est souvent éviter une rupture brutale plus tard.
           </blockquote>
-          <div class="ch" style="gap:1rem; margin-top:1rem;">
-            <div class="item quote-card"><p>"Je ne peux pas prendre ce sujet sans décaler autre chose."</p></div>
-            <div class="item quote-card"><p>"Je ne suis pas joignable ce soir."</p></div>
-            <div class="item quote-card"><p>"Là, j'ai besoin d'une vraie pause, pas d'un café."</p></div>
+          <div class="trap-grid" style="margin-top:2rem; gap: 3rem;">
+            <div class="trap-card">
+              <span class="trap-idx">limite[0]</span>
+              <p>"Je ne peux pas prendre ce sujet sans décaler autre chose."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">limite[1]</span>
+              <p>"Je ne suis pas joignable ce soir."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">limite[2]</span>
+              <p>"Là, j'ai besoin d'une vraie pause, pas d'un café."</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 20 · 42:00–45:00</strong></p>
@@ -570,10 +781,16 @@
         </section>
       </section>
 
-      <section>
-        <section class="inner-section section-divider">
+      <!-- ════════════════════════════════════
+           PARTIE 5 — SUCCESS
+           @returns RapportTravail reprogrammé
+           ════════════════════════════════════ -->
+      <section class="success-section">
+        <section class="inner-section section-divider part-5"
+                 data-jd-tag="@returns"
+                 data-jd-val="RapportTravail reprogrammé">
           <div class="cv" style="justify-content:center; min-height:100%;">
-            <span class="badge">Partie 5</span>
+            <span class="badge">✔ SUCCESS — Partie 5</span>
             <h2 style="max-width:8em;">Reprogrammer durablement son rapport au travail</h2>
             <p style="max-width:18em; font-size:1em;">Pas seulement individuellement. Aussi collectivement.</p>
           </div>
@@ -590,11 +807,27 @@
 
         <section class="inner-section">
           <h3>Une culture saine tient à des choses visibles</h3>
-          <div class="cv" style="gap:1rem;">
-            <div class="card"><strong>Charge explicite</strong><p>Ce qui est pris, ce qui est bloqué, ce qui est en trop doit être visible.</p></div>
-            <div class="card"><strong>Droit à la déconnexion</strong><p>Pas comme slogan RH, mais comme pratique réelle et crédible.</p></div>
-            <div class="card"><strong>Aide sans coût symbolique</strong><p>Demander du support ne doit pas diminuer ta valeur perçue.</p></div>
-            <div class="card"><strong>Managers qui régulent</strong><p>Pas seulement des gens qui redistribuent des tâches.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2,1fr);">
+            <div class="trap-card">
+              <span class="trap-idx">pilier[0]</span>
+              <strong>Charge explicite</strong>
+              <p>Ce qui est pris, ce qui est bloqué, ce qui est en trop doit être visible.</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">pilier[1]</span>
+              <strong>Droit à la déconnexion</strong>
+              <p>Pas comme slogan RH, mais comme pratique réelle et crédible.</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">pilier[2]</span>
+              <strong>Aide sans coût symbolique</strong>
+              <p>Demander du support ne doit pas diminuer ta valeur perçue.</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">pilier[3]</span>
+              <strong>Managers qui régulent</strong>
+              <p>Pas seulement des gens qui redistribuent des tâches.</p>
+            </div>
           </div>
           <aside class="notes">
             Déplier cette slide comme une définition très concrète d'une culture saine.
@@ -611,14 +844,26 @@
 
         <section class="inner-section">
           <h3>Le kit minimal à emporter demain</h3>
-          <div style="display:flex;justify-content:space-around;align-items:center;flex-direction:column;height:80%;">
-            <div class="ch" style="gap:5rem;width:70%;">
-              <div class="item stat-card fragment"><span class="value">1</span><p>Un signal faible personnel à surveiller.</p></div>
-              <div class="item stat-card fragment"><span class="value">2</span><p>Une limite simple à verbaliser cette semaine.</p></div>
+          <div class="trap-grid" style="grid-template-columns: repeat(2,1fr); width: 100%; gap: 4rem;">
+            <div class="trap-card fragment">
+              <span class="value">1</span>
+              <span class="trap-idx">kit[0]</span>
+              <p>Un signal faible personnel à surveiller.</p>
             </div>
-            <div class="ch" style="gap:5rem;width:70%;">
-              <div class="item stat-card fragment"><span class="value">3</span><p>Une habitude de récupération à protéger vraiment.</p></div>
-              <div class="item stat-card fragment"><span class="value">4</span><p>Une personne à prévenir avant que ça déborde.</p></div>
+            <div class="trap-card fragment">
+              <span class="value">2</span>
+              <span class="trap-idx">kit[1]</span>
+              <p>Une limite simple à verbaliser cette semaine.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="value">3</span>
+              <span class="trap-idx">kit[2]</span>
+              <p>Une habitude de récupération à protéger vraiment.</p>
+            </div>
+            <div class="trap-card fragment">
+              <span class="value">4</span>
+              <span class="trap-idx">kit[3]</span>
+              <p>Une personne à prévenir avant que ça déborde.</p>
             </div>
           </div>
           <aside class="notes">
@@ -635,18 +880,48 @@
         </section>
       </section>
 
+      <!-- ════════════════════════════════════
+           SLIDE CONCLUSION
+           @status  recovery :: initiated
+           ════════════════════════════════════ -->
       <section class="section-dark">
-        <div class="cv" style="justify-content:space-between; min-height:100%;">
-          <div>
-            <span class="badge">Conclusions</span>
-            <h2 style="max-width:8.5em;">Le burn-out ne commence pas quand on tombe.</h2>
-            <p style="font-size:1em; max-width:17em;">Il commence souvent quand on s'habitue à vivre en apnée et à appeler ça du professionnalisme.</p>
+        <div class="ch" style="height:100%; align-items:stretch; gap:3rem;">
+ 
+          <!-- colonne gauche — texte -->
+          <div class="item cv" style="justify-content:space-between;">
+            <div>
+              <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:1.2em;font-size:0.38em;">
+                <span class="jd-open">/**</span><br>
+                &nbsp;<span class="jd-tag"> * @status</span>  <span class="jd-val">recovery :: initiated</span><br>
+                &nbsp;<span class="jd-tag"> * @version</span> <span class="jd-val">vous 2.0 — patch en cours</span><br>
+                <span class="jd-close"> */</span>
+              </div>
+              <span class="badge">Conclusions</span>
+              <h2 style="max-width:8.5em;">Le burn-out ne commence pas quand on tombe.</h2>
+              <p style="font-size:1em; max-width:17em;">Il commence souvent quand on s'habitue à vivre en apnée et à appeler ça du professionnalisme.</p>
+            </div>
+            <div class="trap-card" style="max-width:16em; border-left:3px solid var(--green); border-radius:0 var(--radius-md) var(--radius-md) 0;">
+              <span class="trap-idx">exit[0]</span>
+              <p>Merci 🙏</p>
+              <p>Pierre FERVEL</p>
+              <p class="muted" style="font-size:0.7em;">Agile Tour Rennes · mercredi 3 juin 2026</p>
+            </div>
           </div>
-          <div class="card" style="max-width:16em; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12);">
-            <p style="color:#eef4ff;">Merci 🙏</p>
-            <p style="color:#eef4ff;">Pierre FERVEL</p>
-            <p style="color:rgba(238,244,255,0.72); font-size:0.7em;">Agile Tour Rennes · mercredi 3 juin 2026</p>
+ 
+          <!-- colonne droite — photo + QR code -->
+          <div class="cv" style="justify-content:space-between; align-items:center; flex-shrink:0; width:400px; gap:1.5rem;">
+            <img src="assets/moi.png"
+                 alt="Pierre FERVEL"
+                 style="width:100%; aspect-ratio:1/1; object-fit:cover; filter:grayscale(20%);;mask-image: radial-gradient(ellipse at 50% 50%, black 35%, transparent 85%);-webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 35%, transparent 85%);">
+            <div class="trap-card" style="width:100%; text-align:center; border-left:none; border-top:3px solid var(--violet); border-radius:0 0 var(--radius-md) var(--radius-md); padding:0.8rem 1rem 1rem;">
+              <span class="trap-idx" style="display:block; margin-bottom:0.5em;">feedback[0]</span>
+              <img src="assets/openfeedback.png"
+                   alt="QR code OpenFeedback Agile Tour Rennes"
+                   style="width:100%; border-radius:var(--radius-sm);">
+              <p style="font-size:0.55em; color:var(--text-soft); margin-top:0.6em; font-family:'JetBrains Mono',monospace;">OpenFeedback · Agile Tour Rennes</p>
+            </div>
           </div>
+ 
         </div>
         <aside class="notes">
           Fin très calme. Ne pas surjouer l'émotion.

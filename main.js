@@ -2,114 +2,174 @@ import Reveal from './node_modules/reveal.js/dist/reveal.esm.js';
 import RevealHighlight from './node_modules/reveal.js/plugin/highlight/highlight.esm.js';
 import RevealNotes from './node_modules/reveal.js/plugin/notes/notes.esm.js';
 
-let deck = new Reveal({
-  plugins: [RevealHighlight, RevealNotes],
-});
+/* ─────────────────────────────────────────────────
+ * JavaDoc décoratif pour les slides section-divider
+ *
+ * Usage dans index.html :
+ *   <section class="section-divider part-1"
+ *            data-jd-tag="@throws"
+ *            data-jd-val="BrouillardQuotidienException">
+ *
+ * Valeurs par défaut si attributs absents :
+ *   part-1 → @throws  BrouillardQuotidienException
+ *   part-2 → @throws  CerveauSurchargeException
+ *   part-3 → @throws  SystemCrashFatalException
+ *   part-4 → @returns LeviersConcrets[]
+ *   part-5 → @returns RapportTravail reprogrammé
+ * ───────────────────────────────────────────────── */
+
+const JD_DEFAULTS = {
+  'part-1': { tag: '@throws',  val: 'BrouillardQuotidienException' },
+  'part-2': { tag: '@throws',  val: 'CerveauSurchargeException' },
+  'part-3': { tag: '@throws',  val: 'SystemCrashFatalException' },
+  'part-4': { tag: '@returns', val: 'LeviersConcrets[]' },
+  'part-5': { tag: '@returns', val: 'RapportTravail reprogrammé' },
+};
+
+function injectJdBlocks() {
+  document.querySelectorAll('.reveal .slides section.section-divider').forEach(section => {
+    if (section.querySelector('.jd-block')) return;
+
+    const partClass = Object.keys(JD_DEFAULTS).find(c => section.classList.contains(c));
+    const defaults  = JD_DEFAULTS[partClass] || { tag: '@param', val: 'unknown' };
+
+    const tag = section.dataset.jdTag || defaults.tag;
+    const val = section.dataset.jdVal || defaults.val;
+
+    const block = document.createElement('div');
+    block.className = 'jd-block';
+    block.innerHTML =
+      `<span class="jd-open">/**</span><br>` +
+      `&nbsp;<span class="jd-tag">${tag}</span> <span class="jd-val">${val}</span><br>` +
+      `<span class="jd-close"> */</span>`;
+
+    section.appendChild(block);
+  });
+}
+
+function injectSectionNums() {
+  document.querySelectorAll('.reveal .slides section.section-divider').forEach(section => {
+    if (section.querySelector('.section-num')) return;
+
+    const partClass = Object.keys(JD_DEFAULTS).find(c => section.classList.contains(c));
+    if (!partClass) return;
+
+    const num = partClass.replace('part-', '').padStart(2, '0');
+    const el  = document.createElement('div');
+    el.className   = 'section-num';
+    el.style.color = getColorFromNumSection(num);
+    el.textContent = num;
+    section.appendChild(el);
+  });
+}
+
+function getColorFromNumSection(num) {
+  const colors = {
+    '01': '#f59f0b6d',
+    '02': '#f871716d',
+    '03': '#f87171ad',
+    '04': '#60a5fa6d',
+    '05': '#4ade806d',
+  };
+  return colors[num];
+}
+
+/* ─────────────────────────────────────────────────
+ * Chart.js colors (dark theme)
+ * ───────────────────────────────────────────────── */
+function renderIvyChart() {
+  const ctx = document.getElementById('ivyBenchmarkChart');
+  if (!ctx || window.ivyChartRendered) return;
+
+  new Chart(ctx.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Main Bundle Size (KB)', 'Initial Load Time (ms)'],
+      datasets: [
+        { label: 'View Engine', backgroundColor: 'rgba(248,113,113,0.7)', data: [720, 850] },
+        { label: 'Ivy',         backgroundColor: 'rgba(74,222,128,0.7)',  data: [540, 620] },
+      ],
+    },
+    options: {
+      responsive: false,
+      maintainAspectRatio: false,
+      scales: {
+        y: { beginAtZero: true, ticks: { color: '#7b82a8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+        x: { ticks: { color: '#7b82a8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#e2e4f0' } },
+      },
+    },
+  });
+  window.ivyChartRendered = true;
+}
+
+/* ─────────────────────────────────────────────────
+ * Reveal init
+ * ───────────────────────────────────────────────── */
+let deck = new Reveal({ plugins: [RevealHighlight, RevealNotes] });
+
 deck.initialize({
-  width: 1920,
-  height: 974,
-  minScale: 0.5,
-  maxScale: 0.9,
-  slideNumber: true,
+  width:       1920,
+  height:      974,
+  minScale:    0.5,
+  maxScale:    0.9,
   slideNumber: 'c',
 });
 
 deck.on('slidechanged', function(event) {
-  const indexh = event.indexh;
-  const indexv = event.indexv;
+  const { indexh, indexv } = event;
   const reveal = document.querySelector('.reveal');
   const slides = document.querySelector('.slides');
 
   if (indexh === 0) {
     reveal.classList.remove('blur-background');
-  } else {
-    reveal.classList.add('blur-background');
-  }
-
-  if (indexh === 0) {
     slides.classList.remove('parchemin');
   } else {
+    reveal.classList.add('blur-background');
     slides.classList.add('parchemin');
   }
 
-  // 4 2
-  if (indexh === 4 && indexv === 2 || indexh === 5 && indexv === 2 || indexh === 9 && indexv === 1) {
+  if ((indexh === 4 && indexv === 2) || (indexh === 5 && indexv === 2) || (indexh === 9 && indexv === 1)) {
     slides.style.height = '1020px';
   } else if (indexh === 7 && indexv === 3) {
     slides.style.height = '1060px';
-  }
-   else {
+  } else {
     slides.style.height = '954px';
   }
 
   const currentSlide = event.currentSlide;
 
   if (currentSlide.querySelector('#logos')) {
-    const ctx = document.getElementById('logos');
-
-    ctx.classList.add('logo-max');
+    document.getElementById('logos').classList.add('logo-max');
   }
 
-  if (currentSlide.querySelector('#ivyBenchmarkChart') && !window.ivyChartRendered) {
-    const ctx = document.getElementById('ivyBenchmarkChart').getContext('2d');
-    
-    new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: ['Main Bundle Size (KB)', 'Initial Load Time (ms)'],
-        datasets: [
-          {
-            label: 'View Engine',
-            backgroundColor: 'rgba(220, 53, 69, 0.7)', // rouge
-            data: [240*3, 850]
-          },
-          {
-            label: 'Ivy',
-            backgroundColor: 'rgba(40, 167, 69, 0.7)', // vert
-            data: [180*3, 620]
-          }
-        ]
-      },
-      options: {
-        responsive: false,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: true
-          }
-        },
-        plugins: {
-          legend: {
-            position: 'bottom'
-          }
-        }
-      }
-    });
-
-    window.ivyChartRendered = true; // pour éviter de re-render
+  if (currentSlide.querySelector('#ivyBenchmarkChart')) {
+    renderIvyChart();
   }
 });
 
-// Attente que le plugin Notes soit bien prêt
 deck.on('ready', () => {
-  const originalOpen = window.open;
-
-  window.open = function (...args) {
-    const newWindow = originalOpen.apply(window, args);
-
-    const interval = setInterval(() => {
-      if (newWindow.document && newWindow.document.head) {
-        const link = newWindow.document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'notes.css'; // Chemin vers ton fichier CSS
-        newWindow.document.head.appendChild(link);
-        clearInterval(interval);
-      }
-    }, 100);
-
-    return newWindow;
-  };
+  injectJdBlocks();
+  injectSectionNums();
 
   const slides = document.querySelector('.slides');
   slides.classList.remove('parchemin');
+
+  /* Injecter le CSS dans la fenêtre Notes */
+  const originalOpen = window.open;
+  window.open = function (...args) {
+    const win = originalOpen.apply(window, args);
+    const iv  = setInterval(() => {
+      if (win.document && win.document.head) {
+        const link  = win.document.createElement('link');
+        link.rel    = 'stylesheet';
+        link.href   = 'notes.css';
+        win.document.head.appendChild(link);
+        clearInterval(iv);
+      }
+    }, 100);
+    return win;
+  };
 });
