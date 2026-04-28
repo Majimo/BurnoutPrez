@@ -9,8 +9,10 @@
    ═══════════════════════════════════════════════ */
 
 :root {
-  --bg:          #0a0c14;
+  /* --bg:          #0a0c14; */
+  --bg:          #101320;
   --surface:     #0e1018;
+  --surface-soft: #201e24;
   --surface-2:   #13161f;
   --surface-3:   #191c28;
   --border:      rgba(255,255,255,0.07);
@@ -28,7 +30,7 @@
   --green-l:  #86efac;
 
   --text:      #e2e4f0;
-  --text-soft: #7b82a8;
+  --text-soft: #7ba8da;
   --text-faint:#3d4260;
 
   --r-background-color:          var(--bg);
@@ -63,7 +65,7 @@ html, body { background: var(--bg); }
 }
 
 .reveal .slides.parchemin section:not(.stack) {
-  background: var(--surface);
+  background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: 0 16px 48px rgba(0,0,0,0.5);
@@ -174,7 +176,7 @@ html, body { background: var(--bg); }
   padding: 0.22em 0.75em;
   border-radius: 3px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.42em;
+  font-size: 0.65em;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -220,7 +222,7 @@ html, body { background: var(--bg); }
 .reveal .slides section.section-divider,
 .reveal .slides section.section-dark,
 .reveal .slides section.no-blur {
-  background: var(--surface) !important;
+  background: var(--surface-soft) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius-lg) !important;
   overflow: hidden;
@@ -468,25 +470,28 @@ html, body { background: var(--bg); }
 }
 .trap-card:nth-child(3n+1)::before { background: var(--violet); }
 .trap-card:nth-child(3n+1) .value { color: var(--violet); }
+.intro .trap-card:nth-child(3n+1) p::before { content: ''; left: 0; right: 0; height: 6px; display: block; margin: 15px 0; background-color: var(--violet);}
 .trap-card:nth-child(3n+2)::before { background: var(--amber); }
 .trap-card:nth-child(3n+2) .value { color: var(--amber); }
+.intro .trap-card:nth-child(3n+2) p::before { content: ''; left: 0; right: 0; height: 6px; display: block; margin: 15px 0; background-color: var(--amber);}
 .trap-card:nth-child(3n+3)::before { background: var(--red); }
 .trap-card:nth-child(3n+3) .value { color: var(--red); }
+.intro .trap-card:nth-child(3n+3) p::before { content: ''; left: 0; right: 0; height: 6px; display: block; margin: 15px 0; background-color: var(--red);}
 
 .trap-card .trap-idx {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.5em;
-  color: var(--text-faint);
+  color: var(--violet-l);
   letter-spacing: 0.06em;
   margin-bottom: 0.5em;
   display: block;
 }
 .trap-card strong {
   display: block;
-  font-size: 0.72em;
+  font-size: 0.85em;
   color: #fff;
   font-weight: 700;
-  margin-bottom: 0.4em;
+  margin-bottom: 0.72em;
 }
 
 .trap-card .numbered-title {
@@ -497,7 +502,7 @@ html, body { background: var(--bg); }
 }
 
 .trap-card p {
-  font-size: 0.65em !important;
+  font-size: 0.75em !important;
   color: var(--text-soft) !important;
   line-height: 1.5;
   margin: 0;
@@ -511,7 +516,7 @@ html, body { background: var(--bg); }
 }
 
 .trap-card.step {
-  margin-bottom: 1em;
+  margin-bottom: 0.55em;
 }
 
 .success-section .trap-card {
