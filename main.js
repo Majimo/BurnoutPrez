@@ -4,20 +4,7 @@ import RevealNotes from './node_modules/reveal.js/plugin/notes/notes.esm.js';
 
 /* ─────────────────────────────────────────────────
  * JavaDoc décoratif pour les slides section-divider
- *
- * Usage dans index.html :
- *   <section class="section-divider part-1"
- *            data-jd-tag="@throws"
- *            data-jd-val="BrouillardQuotidienException">
- *
- * Valeurs par défaut si attributs absents :
- *   part-1 → @throws  BrouillardQuotidienException
- *   part-2 → @throws  CerveauSurchargeException
- *   part-3 → @throws  SystemCrashFatalException
- *   part-4 → @returns LeviersConcrets[]
- *   part-5 → @returns RapportTravail reprogrammé
  * ───────────────────────────────────────────────── */
-
 const JD_DEFAULTS = {
   'part-1': { tag: '@throws',  val: 'BrouillardQuotidienException' },
   'part-2': { tag: '@throws',  val: 'CerveauSurchargeException' },
@@ -29,20 +16,16 @@ const JD_DEFAULTS = {
 function injectJdBlocks() {
   document.querySelectorAll('.reveal .slides section.section-divider').forEach(section => {
     if (section.querySelector('.jd-block')) return;
-
     const partClass = Object.keys(JD_DEFAULTS).find(c => section.classList.contains(c));
     const defaults  = JD_DEFAULTS[partClass] || { tag: '@param', val: 'unknown' };
-
     const tag = section.dataset.jdTag || defaults.tag;
     const val = section.dataset.jdVal || defaults.val;
-
     const block = document.createElement('div');
     block.className = 'jd-block';
     block.innerHTML =
       `<span class="jd-open">/**</span><br>` +
       `&nbsp;<span class="jd-tag">${tag}</span> <span class="jd-val">${val}</span><br>` +
       `<span class="jd-close"> */</span>`;
-
     section.appendChild(block);
   });
 }
@@ -50,37 +33,65 @@ function injectJdBlocks() {
 function injectSectionNums() {
   document.querySelectorAll('.reveal .slides section.section-divider').forEach(section => {
     if (section.querySelector('.section-num')) return;
-
     const partClass = Object.keys(JD_DEFAULTS).find(c => section.classList.contains(c));
     if (!partClass) return;
-
     const num = partClass.replace('part-', '').padStart(2, '0');
     const el  = document.createElement('div');
     el.className   = 'section-num';
-    el.style.color = getColorFromNumSection(num);
+    el.style.color = ({ '01':'#f59f0b6d','02':'#f871716d','03':'#f87171ad','04':'#60a5fa6d','05':'#4ade806d' })[num];
     el.textContent = num;
     section.appendChild(el);
   });
 }
 
-function getColorFromNumSection(num) {
-  const colors = {
-    '01': '#f59f0b6d',
-    '02': '#f871716d',
-    '03': '#f87171ad',
-    '04': '#60a5fa6d',
-    '05': '#4ade806d',
-  };
-  return colors[num];
+/* ─────────────────────────────────────────────────
+ * Notes synchronisées avec les fragments
+ *
+ * Usage dans l'aside :
+ *
+ *   <!-- intro : affichée dès l'arrivée sur la slide, avant tout fragment -->
+ *   <div class="notes-fragment" data-fragment-index="-1">
+ *     Contexte général, comment introduire la slide...
+ *   </div>
+ *
+ *   <!-- une div par fragment, index = celui du .fragment HTML correspondant -->
+ *   <div class="notes-fragment" data-fragment-index="0">
+ *     Notes pour le premier fragment...
+ *   </div>
+ *   <div class="notes-fragment" data-fragment-index="1">
+ *     Notes pour le deuxième fragment...
+ *   </div>
+ *
+ * Comportement :
+ *   - Arrivée slide  → affiche index -1 (intro)
+ *   - fragmentshown  → affiche le bloc à l'index du fragment
+ *   - fragmenthidden → revient au bloc précédent (index - 1)
+ *
+ * Les slides sans .notes-fragment ne sont pas affectées.
+ * ───────────────────────────────────────────────── */
+function syncFragmentNotes(slide, activeIndex) {
+  const blocks = slide.querySelectorAll('aside.notes .notes-fragment');
+  if (!blocks.length) return;
+  blocks.forEach(block => {
+    const idx = parseInt(block.dataset.fragmentIndex ?? '-99', 10);
+    block.style.display = (idx === activeIndex) ? '' : 'none';
+  });
+}
+
+function initFragmentNotes(slide) {
+  const blocks = slide.querySelectorAll('aside.notes .notes-fragment');
+  if (!blocks.length) return;
+  blocks.forEach(block => { block.style.display = 'none'; });
+  const intro = slide.querySelector('aside.notes .notes-fragment[data-fragment-index="-1"]');
+  if (intro) intro.style.display = '';
 }
 
 /* ─────────────────────────────────────────────────
- * Chart.js colors (dark theme)
+ * Chart.js (dark theme)
  * ───────────────────────────────────────────────── */
 function renderIvyChart() {
   const ctx = document.getElementById('ivyBenchmarkChart');
   if (!ctx || window.ivyChartRendered) return;
-
   new Chart(ctx.getContext('2d'), {
     type: 'bar',
     data: {
@@ -97,9 +108,7 @@ function renderIvyChart() {
         y: { beginAtZero: true, ticks: { color: '#7b82a8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
         x: { ticks: { color: '#7b82a8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
       },
-      plugins: {
-        legend: { position: 'bottom', labels: { color: '#e2e4f0' } },
-      },
+      plugins: { legend: { position: 'bottom', labels: { color: '#e2e4f0' } } },
     },
   });
   window.ivyChartRendered = true;
@@ -140,14 +149,26 @@ deck.on('slidechanged', function(event) {
   }
 
   const currentSlide = event.currentSlide;
-
   if (currentSlide.querySelector('#logos')) {
     document.getElementById('logos').classList.add('logo-max');
   }
-
   if (currentSlide.querySelector('#ivyBenchmarkChart')) {
     renderIvyChart();
   }
+
+  initFragmentNotes(currentSlide);
+});
+
+deck.on('fragmentshown', function(event) {
+  const slide = event.fragment.closest('section');
+  const fragmentIndex = parseInt(event.fragment.dataset.fragmentIndex ?? '0', 10);
+  syncFragmentNotes(slide, fragmentIndex);
+});
+
+deck.on('fragmenthidden', function(event) {
+  const slide = event.fragment.closest('section');
+  const fragmentIndex = parseInt(event.fragment.dataset.fragmentIndex ?? '0', 10);
+  syncFragmentNotes(slide, fragmentIndex - 1);
 });
 
 deck.on('ready', () => {
@@ -157,7 +178,9 @@ deck.on('ready', () => {
   const slides = document.querySelector('.slides');
   slides.classList.remove('parchemin');
 
-  /* Injecter le CSS dans la fenêtre Notes */
+  const firstSlide = deck.getCurrentSlide();
+  if (firstSlide) initFragmentNotes(firstSlide);
+
   const originalOpen = window.open;
   window.open = function (...args) {
     const win = originalOpen.apply(window, args);
