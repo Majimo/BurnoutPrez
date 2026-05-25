@@ -29,15 +29,11 @@
                 &nbsp;<span class="jd-tag"> * @status</span>  <span class="jd-val">kernel_panic :: imminent</span><br>
                 <span class="jd-close"> */</span>
               </div>
-              <span class="badge">burnout.exe</span>
-              <h1 style="margin-top:0.5em; max-width:8.5em;">Burn-out.exe</h1>
-              <h2 style="max-width:11em; color:rgba(238,244,255,0.9);">
-                quand ton cerveau fait un kernel panic 🧠💥
+              <span class="badge" style="font-size: 2.5em; margin-bottom: 5rem; margin-top: 5rem;">burnout.exe</span>
+              <!-- <h1 style="margin-top:0.5em; max-width:8.5em;">Burn-out.exe</h1> -->
+              <h2 style="max-width:11em; color:rgba(238,244,255,0.9); font-size: 2em;">
+                Quand ton cerveau fait un kernel panic 🧠💥
               </h2>
-            </div>
-            <div>
-              <p class="p-titre">Pierre FERVEL</p>
-              <p class="p-titre">Développeur · speaker · <br> survivant fonctionnel des sprints absurdes</p>
             </div>
           </div>
           <div class="item title-aside">
@@ -75,6 +71,38 @@
         </aside>
       </section>
 
+      <section class="no-blur">
+        <div class="ch title-slide" style="height:100%; align-items:end; gap:3rem;">
+          <div class="item cv" style="justify-content:space-between; min-height:100%;">
+            <div>
+              <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:1.2em;font-size:0.6em;">
+                <span class="jd-open">/**</span><br>
+                &nbsp;<span class="jd-tag"> * @section</span>  <span class="jd-val">() => this.thanks_sponsor(all)</span><br>
+                <span class="jd-close"> */</span>
+              </div>
+            <div style="display: flex;justify-content: center;">
+              <img src="assets/Sponsors.png" alt="Liste des sponsors de l'Agile Tour Rennes 2026" style="max-width:100%; max-height:18.5em; object-fit:contain;">
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          <p><strong>Timing slide 1 · 00:00–02:30</strong></p>
+          <p><strong>Message clé : installer le sujet, le ton, et la promesse implicite du talk</strong></p>
+          <p><strong>Rythme : respirer, sourire, laisser le titre travailler</strong></p>
+          <p><strong>Balises :</strong> [respirer]</p>
+          "Quand j’ai proposé ce titre, je me suis dit qu’il y avait deux possibilités. Soit les développeurs allaient rire, soit les RH allaient prendre très peur.
+          Moi, je l’ai surtout proposé parce que je sais de quoi je parle : j’ai traversé cette situation deux fois.
+          Et si je veux en parler aujourd’hui, ce n’est pas pour faire peur — c’est parce qu’on a souvent besoin d’un miroir un peu honnête pour voir ce qu’on normalise."
+          <br>
+          Enchaîner en expliquant le cadre du talk :
+          <ul>
+            <li>on ne parle pas d'un effondrement spectaculaire qui arrive à des gens fragiles ;</li>
+            <li>on parle d'une dérive lente, intelligente, socialement valorisée ;</li>
+            <li>on parle d'un mécanisme dans lequel beaucoup de gens compétents tombent précisément parce qu'ils sont compétents et impliqués.</li>
+          </ul>
+        </aside>
+      </section>
+
       <!-- ════════════════════════════════════
            INTRODUCTION
            ════════════════════════════════════ -->
@@ -83,7 +111,9 @@
           <span class="badge">Introduction</span>
           <h3>En une phrase</h3>
           <blockquote>
-            Le burn-out n'est pas un bug individuel. C'est souvent la conséquence logique d'un mode de travail qu'on a appris à considérer comme normal.
+            <!-- Le burn-out n'est pas un bug individuel. C'est souvent la conséquence logique d'un mode de travail qu'on a appris à considérer comme normal. -->
+            Le burn-out, ou épuisement professionnel, est un syndrome résultant d’un stress chronique au travail qui n’a pas été géré avec succès. Il se manifeste par trois dimensions : un épuisement, une distance mentale ou du cynisme vis-à-vis du travail, et une efficacité professionnelle réduite.
+            <div class="quote-source">— Classification internationale des maladies, Organisation Mondiale de la Santé</div>
           </blockquote>
           <div class="trap-card fragment" style="margin-top:1.25rem;">
             <span class="trap-idx">plan[0..2]</span>
@@ -342,8 +372,7 @@
               <p>“Le premier signal, c’est l’épuisement. Et pas juste la fatigue normale du ‘J’ai eu une grosse journée’. Là, on 
                 parle de la fatigue qui commence à mal se réparer. Tu dors, mais tu ne récupères pas vraiment. Tu t’arrêtes, mais 
                 ton système n’a pas l’air de redescendre.”</p>
-              <p>“Souvent, c’est là qu’on commence à bricoler des solutions absurdes : plus de café, plus de sucre, le fameux 
-                ‘non mais là ça va’.”</p>
+              <p>“Et souvent cet épuisement n'est pas juste physique, il devient aussi mental et émotionnel.”</p>
               <p>“Le vrai truc à regarder, ce n’est pas juste ‘est-ce que je suis fatigué ?’. C’est : est-ce que je récupère encore 
                 normalement ?”</p>
             </div>
@@ -409,7 +438,7 @@
             &nbsp;<span class="jd-tag"> * @index</span>   <span class="jd-val">0..2</span><br>
             <span class="jd-close"> */</span>
           </div>
-          <h3>Quelques Pièges</h3>
+          <h3>Les pièges qu'on connait tous</h3>
           <div class="trap-grid" style="grid-template-columns: repeat(2, 1fr); row-gap: 5rem;">
             <div class="trap-card fragment">
               <span class="trap-idx">trap[0]</span>
@@ -423,7 +452,7 @@
             </div>
             <div class="trap-card fragment">
               <span class="trap-idx">trap[2]</span>
-              <strong>Ne jamais être hors ligne</strong>
+              <strong>Un cerveau jamais hors ligne</strong>
               <p>Le cerveau garde une boucle ouverte, même quand tu es censé être ailleurs.</p>
             </div>
           </div>
@@ -478,7 +507,7 @@
             &nbsp;<span class="jd-tag"> * @index</span>   <span class="jd-val">3..5</span><br>
             <span class="jd-close"> */</span>
           </div>
-          <h3>Quelques Pièges</h3>
+          <h3>Les pièges qu'on s'auto-inflige</h3>
           <div class="trap-grid" style="grid-template-columns: repeat(2, 1fr); row-gap: 5rem;">
             <div class="trap-card fragment">
               <span class="trap-idx">trap[3]</span>
@@ -488,7 +517,7 @@
             <div class="trap-card fragment">
               <span class="trap-idx">trap[4]</span>
               <strong>Dire oui à tout</strong>
-              <p>Chaque oui non arbitrée devient souvent un non invisible à ton énergie.</p>
+              <p>Chaque "oui" non arbitrée traduit souvent un "non" invisible.</p>
             </div>
             <div class="trap-card fragment">
               <span class="trap-idx">trap[5]</span>
@@ -556,7 +585,7 @@
             &nbsp;<span class="jd-tag"> * @index</span>   <span class="jd-val">6..9</span><br>
             <span class="jd-close"> */</span>
           </div>
-          <h3>Quelques Pièges</h3>
+          <h3>Les pièges qui nous finissent</h3>
           <div class="trap-grid" style="grid-template-columns: repeat(2, 1fr); row-gap: 5rem;">
             <div class="trap-card fragment">
               <span class="trap-idx">trap[6]</span>
@@ -608,7 +637,7 @@
                 plus le repos comme une fonction normale du vivant, mais comme quelque chose qu’il faudrait mériter. Je me 
                 reposerai quand j’aurai fini. Je soufflerai quand ce sera plus calme. Je prendrai soin de moi quand j’aurai enfin 
                 été suffisamment productif.”<br>
-              “Mais si le repos c'est pas une récompense. Parce qu’il y aura toujours un sujet de plus, une urgence de plus, une 
+              “Mais le repos c'est pas une récompense. Parce qu’il y aura toujours un sujet de plus, une urgence de plus, une 
               culpabilité de plus pour t’expliquer que ce n’est pas encore le bon moment.”<br>
               “Et le piège, c’est que plus on est fatigué, plus on a tendance à considérer le repos comme suspect, presque comme 
               une faute morale.”</p>
@@ -714,6 +743,10 @@
               <span class="trap-idx">msg[2]</span>
               <p>"Je me repose après la prochaine phase."</p>
             </div>
+            <div class="trap-card">
+              <span class="trap-idx">msg[3]</span>
+              <p>"Je vais pas au sport ce soir, j'ai encore du taff."</p>
+            </div>
           </div>
           <aside class="notes">
           <p><strong>Timing slide 12 · 23:00–24:00</strong></p>
@@ -790,6 +823,7 @@
             "Le stress a un avantage immédiat : il simplifie. Quand tout s'accélère, on a l'impression de devenir plus net, plus tranchant, plus décisif."
             <br>
             Puis nuancer :
+            "Il n'y a absolument pas de bon stress"<br>
             "Le problème, c'est que cette intensité se fait parfois passer pour de la lucidité. Or, être intense n'est pas forcément être clair."
             <br>
             Marquer une pause après :
@@ -901,7 +935,7 @@
         </aside>
         </section>
 
-        <section class="inner-section">
+        <!-- <section class="inner-section">
           <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:0.6em;font-size:0.6em;">
             <span class="jd-open">/**</span><br>
             &nbsp;<span class="jd-tag"> * @section</span> <span class="jd-val">brain.jira.fr</span><br>
@@ -972,6 +1006,47 @@
               <p>“En gros, on traite parfois notre corps comme une appli legacy : tant que ça répond encore vaguement, on évite de regarder les logs.”</p>
             </div>
           </aside>
+        </section> -->
+
+        <section class="inner-section">
+          <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:0.6em;font-size:0.6em;">
+            <span class="jd-open">/**</span><br>
+            &nbsp;<span class="jd-tag"> * @section</span> <span class="jd-val">this is not the weakness you're looking for</span><br>
+            <span class="jd-close"> */</span>
+          </div>
+          <h3>Les limites ne sont pas un aveu de faiblesse</h3>
+          <blockquote>
+            Poser une limite tôt, c'est souvent éviter une rupture brutale plus tard.
+          </blockquote>
+          <div class="trap-grid" style="margin-top:2rem; gap: 3rem;">
+            <div class="trap-card">
+              <span class="trap-idx">limite[0]</span>
+              <p>"Je ne peux pas prendre ce sujet sans décaler autre chose."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">limite[1]</span>
+              <p>"Je ne suis pas joignable ce soir."</p>
+            </div>
+            <div class="trap-card">
+              <span class="trap-idx">limite[2]</span>
+              <p>"Là, j'ai besoin d'une vraie pause, pas d'un café."</p>
+            </div>
+          </div>
+          <aside class="notes">
+          <p><strong>Timing slide 20 · 42:00–45:00</strong></p>
+          <p><strong>Message clé : conclure sans dramatiser, laisser une phrase qui reste</strong></p>
+          <p><strong>Rythme : ralentir, silence, ouverture QA</strong></p>
+          <p><strong>Balises :</strong> [respirer]</p>
+          Très bonne slide pour rendre les limites verbalisables.
+            <br>
+            Tu peux dire :
+            "Le problème des limites, c'est que tant qu'elles restent dans la tête, elles n'existent pas vraiment socialement. Il faut parfois apprendre à les prononcer."
+            <br>
+            Lire une ou deux phrases lentement, comme des exemples réutilisables.
+            <br>
+            Puis conclure :
+            "Une limite posée tôt protège souvent mieux qu'un effondrement tardif."
+        </aside>
         </section>
 
         <section class="inner-section">
@@ -1021,7 +1096,7 @@
               <p><strong>Levier 1 — Dormir avant d’optimiser :</strong></p>
               <p>“Le premier levier est presque insultant de simplicité : dormir. Pas ‘mieux performer dans son sommeil’, pas ‘biohacker ses cycles à l’aide d’une bague qui coûte le PIB d’un petit village’. Dormir, tout court.”</p>
               <p>“Le manque de sommeil n’est pas un détail de lifestyle. C’est une dette cognitive. Quand tu dors mal, tu raisonnes moins bien, tu régules moins bien tes émotions, tu te concentres moins bien, et en général tu prends ensuite de très grandes décisions comme boire un café à 17h42 en disant ‘ça va, ça passe’.”</p>
-              <p>“Donc avant d’optimiser ton système de productivité, ça peut valoir le coup de vérifier si ton cerveau n’est pas juste en train d’essayer de compiler sur batterie faible.”</p>
+              <p>“Et si on a des soucis à dormir, même à coup de méditation, il existe des médicaments.”</p>
             </div>
 
             <div class="notes-fragment" data-fragment-index="1">
@@ -1034,8 +1109,8 @@
             <div class="notes-fragment" data-fragment-index="2">
               <p><strong>Levier 3 — Réduire les interruptions :</strong></p>
               <p>“Troisième levier : réduire les interruptions. Parce qu’on sous-estime énormément à quel point la fragmentation fatigue. Le cerveau aime bien finir une pensée avant d’en commencer six autres, c’est une lubie qu’il a gardée malgré Slack.”</p>
-              <p>“Moins d’interruptions, c’est souvent plus de clarté, plus de présence mentale, moins de brouillard. Ce n’est pas juste une question de productivité. C’est aussi une question d’usure. À force de se rebrancher toutes les trois minutes sur un nouveau sujet, on finit par ressembler à un navigateur avec 38 onglets, dont 12 diffusent du son sans qu’on sache lesquels.”</p>
-              <p>“Donc parfois, protéger une heure de concentration vaut plus que gagner dix micro-réponses pseudo-efficaces dans la journée.”</p>
+              <p>“Moins d’interruptions, c’est souvent plus de clarté, plus de présence mentale, moins de brouillard. Une étude fréquemment citée par l’UC Berkeley indique qu’après une interruption, il faut en moyenne 25 minutes pour revenir à sa tâche initiale, et environ 15 minutes de plus pour retrouver un niveau de concentration intense sur une tâche complexe.”</p>
+              <p>“Teams en mode 'occupé', les méthodes Pomodoro, les plages horaires dédiées : autant de leviers pour réduire les interruptions.”</p>
             </div>
 
             <div class="notes-fragment" data-fragment-index="3">
@@ -1043,51 +1118,11 @@
               <p>“Le quatrième levier est un peu plus profond : reposer la question du sens. À quoi est-ce que je dis oui, exactement ? Qu’est-ce que je sers ? Qu’est-ce que je protège ? Qu’est-ce qui mérite vraiment mon énergie limitée de mammifère connecté ?”</p>
               <p>“Parce qu’on peut tenir un rythme difficile un certain temps si on comprend pourquoi on le tient. Mais quand tout devient urgent, important, prioritaire, stratégique, critique et ‘vite fait’, le cerveau finit par ne plus distinguer ce qui compte de ce qui crie le plus fort.”</p>
               <p>“Et là, reposer la question du sens, ce n’est pas forcément écrire un manifeste existentiel dans un carnet en regardant la pluie. C’est parfois juste redemander : qu’est-ce qui compte vraiment, qu’est-ce qui peut attendre, et à quoi j’accepte d’arrêter de dire oui ?”</p>
+              <p>“C'est aussi se retrouver, retrouver un peu de soi dans le tumulte quotidien, reconnecter avec ses valeurs, ses passions, ses hobbies.”</p>
               <p>Tu peux terminer par :</p>
               <p>“Les leviers les plus solides sont rarement spectaculaires. Ils sont souvent un peu sobres, un peu répétitifs, presque décevants. Mais ils ont un avantage immense : eux, au moins, ils marchent.”</p>
             </div>
           </aside>
-        </section>
-
-        <section class="inner-section">
-          <div class="jd-block" style="position:relative;bottom:auto;right:auto;text-align:left;margin-bottom:0.6em;font-size:0.6em;">
-            <span class="jd-open">/**</span><br>
-            &nbsp;<span class="jd-tag"> * @section</span> <span class="jd-val">this is not the weakness you're looking for</span><br>
-            <span class="jd-close"> */</span>
-          </div>
-          <h3>Les limites ne sont pas un aveu de faiblesse</h3>
-          <blockquote>
-            Poser une limite tôt, c'est souvent éviter une rupture brutale plus tard.
-          </blockquote>
-          <div class="trap-grid" style="margin-top:2rem; gap: 3rem;">
-            <div class="trap-card">
-              <span class="trap-idx">limite[0]</span>
-              <p>"Je ne peux pas prendre ce sujet sans décaler autre chose."</p>
-            </div>
-            <div class="trap-card">
-              <span class="trap-idx">limite[1]</span>
-              <p>"Je ne suis pas joignable ce soir."</p>
-            </div>
-            <div class="trap-card">
-              <span class="trap-idx">limite[2]</span>
-              <p>"Là, j'ai besoin d'une vraie pause, pas d'un café."</p>
-            </div>
-          </div>
-          <aside class="notes">
-          <p><strong>Timing slide 20 · 42:00–45:00</strong></p>
-          <p><strong>Message clé : conclure sans dramatiser, laisser une phrase qui reste</strong></p>
-          <p><strong>Rythme : ralentir, silence, ouverture QA</strong></p>
-          <p><strong>Balises :</strong> [respirer]</p>
-          Très bonne slide pour rendre les limites verbalisables.
-            <br>
-            Tu peux dire :
-            "Le problème des limites, c'est que tant qu'elles restent dans la tête, elles n'existent pas vraiment socialement. Il faut parfois apprendre à les prononcer."
-            <br>
-            Lire une ou deux phrases lentement, comme des exemples réutilisables.
-            <br>
-            Puis conclure :
-            "Une limite posée tôt protège souvent mieux qu'un effondrement tardif."
-        </aside>
         </section>
       </section>
 
@@ -1193,6 +1228,9 @@
             "Je n'aime pas trop les conclusions qui donnent l'impression qu'il faut transformer toute sa vie avant lundi. Donc je préfère vous proposer un kit minimal."
             <br>
             Insister sur le fait qu'un tout petit déplacement concret vaut mieux qu'une prise de conscience spectaculaire sans suite.
+            TODO : Remmetre les signaux faibles et les limites
+            Les signaux faibles sont le sommeil qui ne récupère pas, l'irritabilité, la concentration qui flanche, les tensions corporelles.
+            Les lilmites sont des phrases comme "je ne peux pas prendre ce sujet sans décaler autre chose", "je ne suis pas joignable ce soir", "là j'ai besoin d'une vraie pause, pas d'un café".
             <br>
             Belle phrase de sortie :
             "Le but, ce n'est pas de devenir parfait dans son équilibre. Le but, c'est d'arrêter de considérer l'apnée comme un état de référence."
@@ -1217,8 +1255,8 @@
                 <span class="jd-close"> */</span>
               </div>
               <span class="badge">Conclusion</span>
-              <h2 style="max-width:8.5em;">Le burn-out ne commence pas quand on tombe.</h2>
-              <p style="font-size:1em; max-width:17em;">Il commence souvent quand on s'habitue à vivre en apnée et à appeler ça du professionnalisme.</p>
+              <h2 style="margin-top:3rem; max-width:25em;">Le burn-out ne commence pas quand on tombe.</h2>
+              <p style="margin-top:3rem; font-size:1em; max-width:25em;">Il commence souvent quand on s'habitue à vivre en apnée et à appeler ça du professionnalisme.</p>
             </div>
             <div class="trap-card" style="max-width:16em; border-left:3px solid var(--green); border-radius:0 var(--radius-md) var(--radius-md) 0;">
               <span class="trap-idx">exit[0]</span>

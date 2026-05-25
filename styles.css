@@ -573,3 +573,13 @@ html, body { background: var(--bg); }
 .reveal hr { border:0; height:1px; background:var(--border); margin:0.9em 0; }
 
 ::selection { background: var(--r-selection-background-color); color: var(--r-selection-color); }
+
+.quote-source {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  color: var(--violet-l);
+}
