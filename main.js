@@ -3,6 +3,26 @@ import RevealHighlight from './node_modules/reveal.js/plugin/highlight/highlight
 import RevealNotes from './node_modules/reveal.js/plugin/notes/notes.esm.js';
 
 /* ─────────────────────────────────────────────────
+ * 🎨 THÈME — mettre à true pour le mode projecteur
+ *
+ *   false → styles.css   (dark, "Error Log Aesthetics")
+ *   true  → light.css    (clair, projecteur-safe)
+ * ───────────────────────────────────────────────── */
+const IS_LIGHT_STYLE = true;
+
+(function applyTheme() {
+  if (!IS_LIGHT_STYLE) return;
+
+  // Swap feuille de style principale
+  const mainLink = document.querySelector('link[href="styles.css"]');
+  if (mainLink) mainLink.href = 'light.css';
+
+  // Swap syntaxe highlight (github-dark → github)
+  const hlLink = document.querySelector('link[href*="github-dark"]');
+  if (hlLink) hlLink.href = hlLink.href.replace('github-dark.css', 'github.css');
+})();
+
+/* ─────────────────────────────────────────────────
  * JavaDoc décoratif pour les slides section-divider
  * ───────────────────────────────────────────────── */
 const JD_DEFAULTS = {
@@ -31,6 +51,10 @@ function injectJdBlocks() {
 }
 
 function injectSectionNums() {
+  const DARK_COLORS  = { '01':'#f59f0b6d','02':'#f871716d','03':'#f87171ad','04':'#60a5fa6d','05':'#4ade806d' };
+  const LIGHT_COLORS = { '01':'#c2800a55','02':'#dc262655','03':'#dc262685','04':'#2563eb55','05':'#16a34a55' };
+  const palette = IS_LIGHT_STYLE ? LIGHT_COLORS : DARK_COLORS;
+
   document.querySelectorAll('.reveal .slides section.section-divider').forEach(section => {
     if (section.querySelector('.section-num')) return;
     const partClass = Object.keys(JD_DEFAULTS).find(c => section.classList.contains(c));
@@ -38,7 +62,7 @@ function injectSectionNums() {
     const num = partClass.replace('part-', '').padStart(2, '0');
     const el  = document.createElement('div');
     el.className   = 'section-num';
-    el.style.color = ({ '01':'#f59f0b6d','02':'#f871716d','03':'#f87171ad','04':'#60a5fa6d','05':'#4ade806d' })[num];
+    el.style.color = palette[num];
     el.textContent = num;
     section.appendChild(el);
   });
