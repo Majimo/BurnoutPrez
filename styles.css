@@ -583,3 +583,8 @@ html, body { background: var(--bg); }
   letter-spacing: 0.06em;
   color: var(--violet-l);
 }
+
+.bio-item p {
+  line-height: 1.5;
+  margin: 0;
+}

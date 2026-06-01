@@ -586,3 +586,8 @@ html, body { background: var(--bg); }
 .title-slide h2 {
   color: rgba(0,0,0,0.75) !important;
 }
+
+.bio-item p {
+  line-height: 1.5;
+  margin: 0;
+}
